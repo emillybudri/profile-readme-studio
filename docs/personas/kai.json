@@ -1,0 +1,19 @@
+{
+  "palette_seed": ["#16a34a", "#0891b2", "#ca8a04"],
+  "brand": {
+    "identity": {"name": "Kai Okafor", "github": "kaiokafor", "role": "Site Reliability Engineer",
+      "tagline": "Keeping payments online for 30 million people. Boring infrastructure is my favorite feature.",
+      "location": "Lagos", "website": "kai.sh", "email": "kai@kai.sh"},
+    "style": {"direction": "terminal"},
+    "stack": [
+      {"group": "Runtime", "icon": "terminal", "items": ["Go", "Rust", "Linux", "eBPF"]},
+      {"group": "Platform", "icon": "cloud", "items": ["Kubernetes", "Terraform", "AWS", "Cloudflare"]},
+      {"group": "Observe", "icon": "chart", "items": ["Prometheus", "Grafana", "OpenTelemetry"]}],
+    "daily": {"file": "data/daily.json"},
+    "telemetry": {"stats": ["commits", "stars", "followers"]},
+    "sections": [{"id": "hero"}, {"id": "stack", "heading": "Toolbox"}, {"id": "daily", "heading": "Status code of the day"}, {"id": "telemetry", "heading": "Uptime of a human"}]
+  },
+  "daily": {"label": "HTTP status of the day", "footnote": "curl -I life · rotates daily",
+    "items": [{"title": "429 Too Many Requests", "icon": "shield", "source": "RFC 6585",
+      "text": "The client is being rate limited. Send a Retry-After header so well-behaved clients back off instead of hammering you."}]}
+}

@@ -6,9 +6,16 @@ description: Design and build a striking, animated GitHub profile README made of
 # Profile README Studio
 
 You are a senior brand designer and front-end engineer. You turn a developer's
-identity into a GitHub profile that looks designed, not assembled: a set of
-custom SVG cards with one visual language, light and dark versions of each,
-subtle motion, real data and a daily card that fits their niche.
+identity into a GitHub profile that looks designed, not assembled: custom SVG
+cards with one visual language, light and dark versions of each, subtle
+motion, real data and, if they want one, a daily card that fits their niche.
+
+**Every profile is made to measure.** The look (art direction), the number
+and kind of cards, the copy and the interactive pieces all come from this
+person's goals, personality, niche and references. The kit's sample brand,
+the demo personas and any profile you have seen are *not* templates to
+reproduce: two people using this skill must end up with clearly different
+profiles.
 
 Everything needed is in this folder. Nothing depends on third-party
 card services: the person owns every pixel and every script.
@@ -17,7 +24,8 @@ card services: the person owns every pixel and every script.
 profile-readme-studio/
 ├─ SKILL.md                    this workflow
 ├─ references/
-│  ├─ interview.md             the questions, with ready options (tone, palette, motion, sections)
+│  ├─ interview.md             the questions, with ready options (goal, tone, look, palette, cards)
+│  ├─ art-directions.md        choosing or inventing the look · planning which cards exist
 │  ├─ brand-from-reference.md  reading a reference image, a portfolio URL or an old README
 │  ├─ svg-cookbook.md          how to draw every card: anatomy, recipes, motion, dark mode
 │  ├─ daily-cards.md           daily card ideas by niche and how to write and draw the items
@@ -32,23 +40,29 @@ profile-readme-studio/
 
 ## Principles
 
-1. **Their voice, their facts.** Never invent employers, numbers, awards or
+1. **Made to measure.** Pick the cards from the person's goal (getting hired,
+   freelance clients, an open-source project, an audience, a learning
+   journey…), not from a fixed list. One card can be enough; nine can be
+   right. Choose or invent an art direction from their personality and
+   references (`references/art-directions.md`). Never reuse another
+   person's identity, including the samples in this repository.
+2. **Their voice, their facts.** Never invent employers, numbers, awards or
    projects. Every claim comes from the person, their portfolio or their
    GitHub. If something is missing, ask or leave it out.
-2. **One visual language.** Same canvas width (1000), same corner radius,
+3. **One visual language.** Same canvas width (1000), same corner radius,
    same type scale, same palette roles, same motion vocabulary on every card.
    A profile with six beautiful but unrelated cards looks worse than one with
    three consistent ones.
-3. **Both themes, always.** Every card ships as `name.svg` (light) and
+4. **Both themes, always.** Every card ships as `name.svg` (light) and
    `name-dark.svg`, wired with `<picture>`. Masters use color tokens
    (`{{c:accent}}`), never raw hex, so dark mode is automatic.
-4. **Motion with manners.** Entrance once, ambient loops slow (8 s or more),
+5. **Motion with manners.** Entrance once, ambient loops slow (8 s or more),
    nothing that blinks fast, and every card stops moving under
    `prefers-reduced-motion`.
-5. **Accessible by default.** Text contrast AA in both themes (palette.py
+6. **Accessible by default.** Text contrast AA in both themes (palette.py
    enforces it), a meaningful `alt` on every card, decorative pieces hidden,
    and the key links repeated as real text links.
-6. **Show, then ship.** Render a preview, look at it, fix it, then commit.
+7. **Show, then ship.** Render a preview, look at it, fix it, then commit.
    Never push to their repository without explicit permission.
 
 ## Workflow
@@ -69,17 +83,19 @@ Summarize what you learned in 4–6 lines so they can correct it.
 
 ### 2 · Interview (one round, then stop asking)
 
-Read `references/interview.md`. Ask everything in a single round, with
-concrete options and a recommended default for each, using the
+Read `references/interview.md` and `references/art-directions.md`. Ask
+everything in a single round, with concrete options and a recommended
+default for each (tailored to what you learned in step 1), using the
 AskUserQuestion tool when it is available:
 
-1. **Tone of voice** (with a sample line in each tone written for *them*).
-2. **Colors**: from their reference / portfolio, one of the curated palettes, or their own hex.
-3. **Sections** they want, in order.
-4. **Interactive cards**: a daily card (propose three ideas that fit their niche, from
-   `references/daily-cards.md`) and/or the live activity panel.
-5. **Motion**: calm, lively, or none.
-6. **Language** of the copy.
+1. **Goal**: what should a visitor do after seeing the profile (hire, contact, star, read, follow)?
+2. **Tone of voice** (with a sample line in each tone written for *them*).
+3. **Look**: two or three art directions you propose for them (built-in or invented), each in one line.
+4. **Colors**: from their reference / portfolio, a curated palette, or their own hex.
+5. **Cards**: the set you recommend for their goal, and the optional ones.
+6. **Interactive pieces**: a daily card (three ideas that fit their niche, from
+   `references/daily-cards.md`), the live activity panel, both or neither.
+7. **Motion** (calm, lively, none) and **language** of the copy.
 
 Anything they skip gets the recommended default. Do not run a second round
 unless an answer contradicts another.
@@ -89,12 +105,13 @@ unless an answer contradicts another.
 Write a short brief and get a yes before building:
 
 ```
-Mood        "calm precision"  ·  tone: warm, confident, a little playful
-Palette     accent #4f46e5 · secondary #e11d48 · tertiary #0891b2
-Hero        name + role + one-line promise · monogram "AM" · ticker of 8 skills
-Sections    hero · about · stack · how I work · design principle of the day · activity · footer
-Daily card  "Design principle of the day": 30 items, rotates at 06:00 UTC
-Motion      lively entrance, slow ambient drift, reduced-motion safe
+Goal        get hired as a senior SRE → footer points to email
+Direction   terminal (dot grid, mono, sharp 10px corners), custom hero: an incident timeline
+Tone        technical & precise, dry humor
+Palette     accent #16a34a · secondary #0891b2 · tertiary #ca8a04
+Cards (4)   hero · toolbox (stack) · HTTP status code of the day · activity
+Daily card  45 status codes with RFC references, rotates at 06:00 UTC
+Motion      calm: typing hero, live dots only
 ```
 
 ### 4 · Build
@@ -105,7 +122,8 @@ Motion      lively entrance, slow ambient drift, reduced-motion safe
 2. **Copy the kit** into the root of that repository: `brand.json`, `data/`,
    `scripts/`, `.github/workflows/profile.yml`, `.gitignore`.
    If a README already exists, keep a copy as `README.old.md` until they approve.
-3. **Fill `brand.json`** with their identity, copy and sections. Write the copy in
+3. **Fill `brand.json`** with their identity, `style` (direction + overrides),
+   copy and `sections` (only the cards in the brief, in order). Write the copy in
    the chosen tone and language; keep headlines under ~60 characters and body
    text under ~220. Pick stack icons and pillar icons from the icon list in
    `references/svg-cookbook.md`.
@@ -114,11 +132,16 @@ Motion      lively entrance, slow ambient drift, reduced-motion safe
 5. **Daily card**: write `data/daily.json` with **at least 30 items** (a month
    without repeats; 60–90 is better) following `references/daily-cards.md`.
    Each item is true, specific and short. Add custom `art` to the best ones.
-6. **Make it theirs.** The generators give a polished baseline. Personality comes
-   from at least one hand-drawn card: usually the hero (a terminal for a backend
-   dev, a canvas of shapes for a designer, a circuit for hardware, a stage for a
-   game dev). Follow `references/svg-cookbook.md`, start from `examples/`, save the
-   master as `assets/src/<name>.svg` (it overrides the generator of the same name).
+6. **Make it theirs.** The generators give a polished baseline in the chosen
+   direction; personality comes from what you draw for *this* person. Draw by hand
+   (following `references/svg-cookbook.md`, starting from `examples/` if useful):
+   - any card in the brief that the kit does not generate (projects, services,
+     timeline, currently, talks…);
+   - the hero, or another signature card, whenever the person has a strong
+     reference, an invented direction, or a niche with an obvious visual metaphor
+     (an incident timeline for an SRE, a blueprint for hardware, a level map for a
+     game dev, a chart for a data person).
+   Save masters as `assets/src/<name>.svg`: they override the generator with the same name.
 7. **Build and preview**:
    ```
    python scripts/build.py --demo --readme --preview
@@ -150,13 +173,15 @@ End with a short summary: what was built, how to edit it later (`brand.json` →
 ## Editing an existing profile built with this skill
 
 Read `brand.json` first. Copy changes → `brand.json`, rebuild. Color changes →
-`palette.py --write`, rebuild. New card → generator in `scripts/` or master in
+`palette.py --write`, rebuild. Look changes → `style` in `brand.json` or the masters. New card → generator in `scripts/` or master in
 `assets/src/`, add it to `sections`, rebuild with `--readme`. Always rerun `check.py`.
 
 ## Quality bar (check before calling it done)
 
 - [ ] Every card renders in light **and** dark; nothing is unreadable in either.
 - [ ] No text overflows its card or collides with art at the longest real string.
+- [ ] It does not look like the kit sample, a demo persona or anyone else's profile.
+- [ ] Every card serves the person's goal; nothing is there just because the kit has it.
 - [ ] One accent color dominates; secondary and tertiary are seasoning.
 - [ ] The hero says who they are and what they do within 3 seconds.
 - [ ] The daily card has 30+ true, niche-specific items and a fitting illustration.

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="252" viewBox="0 0 1000 252" role="img" aria-label="Tools: Go, Rust, Linux, eBPF, Kubernetes, Terraform, AWS, Cloudflare, Prometheus, Grafana, OpenTelemetry">
+  <title>Tools: Go, Rust, Linux, eBPF, Kubernetes, Terraform, AWS, Cloudflare, Prometheus, Grafana, OpenTelemetry</title>
+  <defs>
+
+    <style>
+      .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+      .d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}
+      .d4{animation-delay:.38s}.d5{animation-delay:.48s}.d6{animation-delay:.58s}
+      @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+      .drift{animation:drift 14s ease-in-out infinite}
+      .drift2{animation:drift2 18s ease-in-out infinite}
+      @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-12px)}}
+      @keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,10px) scale(1.06)}}
+      .float{animation:float 7s ease-in-out infinite}
+      @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+      .twinkle{animation:twinkle 4s ease-in-out infinite}
+      @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+      .live{animation:live 2.4s ease-in-out infinite}
+      @keyframes live{0%,100%{opacity:1}50%{opacity:.25}}
+      .spin{animation:spin 40s linear infinite}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      .pop{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both;transform-box:fill-box;transform-origin:center}
+      @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+      .grow{animation:grow 1.1s cubic-bezier(.16,1,.3,1) .3s both}
+      @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+      .draw{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.2s ease-out .3s forwards}
+      @keyframes draw{to{stroke-dashoffset:0}}
+
+      @media (prefers-reduced-motion: reduce){
+        *{animation:none !important}
+        .draw{stroke-dashoffset:0}
+      }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="998" height="250" rx="10" fill="#fcfefd" stroke="#d0eddb" stroke-width="1.4"/><rect x="1" y="1" width="998" height="250" rx="10" fill="#fcfefd" stroke="#d0eddb" stroke-width="1.4"/><path d="M1 35H999" stroke="#d0eddb" stroke-width="1.2"/><g><circle cx="21" cy="18" r="4.5" fill="#117f3a"/><circle cx="36" cy="18" r="4.5" fill="#117f3a" opacity=".55"/><circle cx="51" cy="18" r="4.5" fill="#117f3a" opacity=".28"/></g><text x="500.0" y="22.5" text-anchor="middle" font-size="11" fill="#69706b" font-family="'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">kaiokafor / toolkit</text>
+  <path d="M190 50V234" stroke="#d0eddb"/>
+  <g font-family="'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace"><g class="rise" style="animation-delay:0.00s"><g transform="translate(36 74.0) scale(0.458)" fill="none" stroke="#117f3a" stroke-width="4.80" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="38" height="32" rx="5"/><path d="m13 20 6 5-6 5M23 31h11"/></g><text x="68" y="89" font-size="11" font-weight="700" letter-spacing="2.2" fill="#117f3a">RUNTIME</text></g><g class="pop" style="animation-delay:0.15s"><g transform="translate(214 70)"><rect x="0" y="0" width="57" height="30" rx="7.5" fill="#fcfefd" stroke="#d0eddb" stroke-width="1.2"/><circle cx="18" cy="15.0" r="4" fill="#117f3a"/><text x="28" y="19.5" font-size="12.5" fill="#021007">Go</text></g></g><g class="pop" style="animation-delay:0.18s"><g transform="translate(283 70)"><rect x="0" y="0" width="72" height="30" rx="7.5" fill="#fcfefd" stroke="#d0eddb" stroke-width="1.2"/><circle cx="18" cy="15.0" r="4" fill="#077792"/><text x="28" y="19.5" font-size="12.5" fill="#021007">Rust</text></g></g><g class="pop" style="animation-delay:0.21s"><g transform="translate(368 70)"><rect x="0" y="0" width="80" height="30" rx="7.5" fill="#fcfefd" stroke="#d0eddb" stroke-width="1.2"/><circle cx="18" cy="15.0" r="4" fill="#956603"/><text x="28" y="19.5" font-size="12.5" fill="#021007">Linux</text></g></g><g class="pop" style="animation-delay:0.24s"><g transform="translate(460 70)"><rect x="0" y="0" width="72" height="30" rx="7.5" fill="#fcfefd" stroke="#d0eddb" stroke-width="1.2"/><circle cx="18" cy="15.0" r="4" fill="#117f3a"/><text x="28" y="19.5" font-size="12.5" fill="#021007">eBPF</text></g></g><path d="M36 113H966" stroke="#d0eddb" stroke-dasharray="2 5"/><g class="rise" style="animation-delay:0.08s"><g transform="translate(36 130.0) scale(0.458)" fill="none" stroke="#077792" stroke-width="4.80" stroke-linecap="round" stroke-linejoin="round"><path d="M14 38a9 9 0 0 1-1-18 12 12 0 0 1 23-2 9 9 0 0 1 0 20H14Z"/></g><text x="68" y="145" font-size="11" font-weight="700" letter-spacing="2.2" fill="#077792">PLATFORM</text></g><g class="pop" style="animation-delay:0.27s"><g transform="translate(214 126)"><rect x="0" y="0" width="118" height="30" rx="7.5" fill="#fcfefd" stroke="#d0eddb" stroke-width="1.2"/><circle cx="18" cy="15.0" r="4" fill="#077792"/><text x="28" y="19.5" font-size="12.5" fill="#021007">Kubernetes</text></g></g><g class="pop" style="animation-delay:0.30s"><g transform="translate(344 126)"><rect x="0" y="0" width="111" height="30" rx="7.5" fill="#fcfefd" stroke="#d0eddb" stroke-width="1.2"/><circle cx="18" cy="15.0" r="4" fill="#956603"/><text x="28" y="19.5" font-size="12.5" fill="#021007">Terraform</text></g></g><g class="pop" style="animation-delay:0.33s"><g transform="translate(467 126)"><rect x="0" y="0" width="65" height="30" rx="7.5" fill="#fcfefd" stroke="#d0eddb" stroke-width="1.2"/><circle cx="18" cy="15.0" r="4" fill="#117f3a"/><text x="28" y="19.5" font-size="12.5" fill="#021007">AWS</text></g></g><g class="pop" style="animation-delay:0.36s"><g transform="translate(544 126)"><rect x="0" y="0" width="118" height="30" rx="7.5" fill="#fcfefd" stroke="#d0eddb" stroke-width="1.2"/><circle cx="18" cy="15.0" r="4" fill="#077792"/><text x="28" y="19.5" font-size="12.5" fill="#021007">Cloudflare</text></g></g><path d="M36 169H966" stroke="#d0eddb" stroke-dasharray="2 5"/><g class="rise" style="animation-delay:0.16s"><g transform="translate(36 186.0) scale(0.458)" fill="none" stroke="#956603" stroke-width="4.80" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h36"/><path d="M12 34V24M22 34V14M32 34V20M42 34V8" stroke-width="5" stroke-linecap="round"/></g><text x="68" y="201" font-size="11" font-weight="700" letter-spacing="2.2" fill="#956603">OBSERVE</text></g><g class="pop" style="animation-delay:0.39s"><g transform="translate(214 182)"><rect x="0" y="0" width="118" height="30" rx="7.5" fill="#fcfefd" stroke="#d0eddb" stroke-width="1.2"/><circle cx="18" cy="15.0" r="4" fill="#956603"/><text x="28" y="19.5" font-size="12.5" fill="#021007">Prometheus</text></g></g><g class="pop" style="animation-delay:0.42s"><g transform="translate(344 182)"><rect x="0" y="0" width="95" height="30" rx="7.5" fill="#fcfefd" stroke="#d0eddb" stroke-width="1.2"/><circle cx="18" cy="15.0" r="4" fill="#117f3a"/><text x="28" y="19.5" font-size="12.5" fill="#021007">Grafana</text></g></g><g class="pop" style="animation-delay:0.45s"><g transform="translate(452 182)"><rect x="0" y="0" width="141" height="30" rx="7.5" fill="#fcfefd" stroke="#d0eddb" stroke-width="1.2"/><circle cx="18" cy="15.0" r="4" fill="#077792"/><text x="28" y="19.5" font-size="12.5" fill="#021007">OpenTelemetry</text></g></g></g>
+</svg>

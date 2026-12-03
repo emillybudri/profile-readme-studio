@@ -5,12 +5,13 @@ A hand-drawn file in assets/src/<name>.svg always wins over the generator,
 so you can start from the generated art and then make it fully your own.
 """
 
-from svgkit import (esc, fit_size, frame, icon, initials, paper, pill, sparkle,
-                    svg_open, text_width, window_chrome, wrap, blob)
+from svgkit import (STYLE, esc, fit_size, frame, icon, initials, paper, pill, radius,
+                    sparkle, svg_open, text_width, texture, window_chrome, wrap, blob)
 
 F_DISPLAY = 'font-family="{{t:_font.display}}"'
 F_BODY = 'font-family="{{t:_font.body}}"'
 F_MONO = 'font-family="{{t:_font.mono}}"'
+WIDTH_MONO = 0.61
 
 
 def _id(brand):
@@ -19,7 +20,7 @@ def _id(brand):
 
 # ── hero ─────────────────────────────────────────────────────────────────
 
-def hero(brand):
+def hero_stage(brand):
     me, hero_cfg = _id(brand), brand.get("hero", {})
     W, H, BAND = 1000, 340, 46
     name = me["name"]
@@ -41,7 +42,7 @@ def hero(brand):
       @keyframes mono{from{opacity:0;transform:scale(.86) rotate(-6deg)}to{opacity:1;transform:scale(1) rotate(0)}}
       .orbit{transform-origin:805px 148px}
 """
-    defs = (paper(W, H, 20)
+    defs = (paper(W, H)
             + '<linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{{c:night}}"/>'
               '<stop offset=".65" stop-color="{{c:night2}}"/><stop offset="1" stop-color="{{c:night}}"/></linearGradient>'
             + '<linearGradient id="ribbon" x1="0" y1="1" x2="1" y2="0"><stop stop-color="{{c:accent_strong}}"/>'
@@ -82,7 +83,7 @@ def hero(brand):
     css = css.replace("RUN", f"-{run:.0f}px")
     return f"""{svg_open(W, H, label, css, defs)}
   <g clip-path="url(#paper-clip)">
-    <rect width="{W}" height="{H}" fill="url(#paper)"/>
+    <rect width="{W}" height="{H}" fill="url(#paper)"/>{texture(W, H)}{texture(W, H)}
     <ellipse class="drift2" cx="150" cy="10" rx="210" ry="120" fill="url(#mist)"/>
     {blob(40, 300, 120, 1, "accent_wash", "drift")}
     {blob(120, -20, 90, 3, "accent_wash", "drift2", .8)}
@@ -134,7 +135,7 @@ def hero(brand):
       <g transform="translate({24 + run:.0f} {H - BAND / 2 + 4.5})">{ticker}</g>
     </g>
   </g>
-  {frame(W, H, 20)}
+  {frame(W, H)}
 </svg>"""
 
 
@@ -211,7 +212,7 @@ def about(brand):
       .ripple{opacity:0;transform-origin:center;transform-box:fill-box;animation:ripple 6s ease-out infinite}
       @keyframes ripple{0%,44%{opacity:0;transform:scale(.6)}48%{opacity:.9}70%,100%{opacity:0;transform:scale(1.8)}}
 """
-    defs = (paper(1000, H, 20)
+    defs = (paper(1000, H)
             + '<linearGradient id="cardArt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{{c:accent_strong}}"/>'
               '<stop offset=".6" stop-color="{{c:accent}}"/><stop offset="1" stop-color="{{c:secondary}}"/></linearGradient>')
 
@@ -223,7 +224,7 @@ def about(brand):
 
     return f"""{svg_open(1000, H, f"{kicker}: {headline} {body}", css, defs)}
   <g clip-path="url(#paper-clip)">
-    <rect width="1000" height="{H}" fill="url(#paper)"/>
+    <rect width="1000" height="{H}" fill="url(#paper)"/>{texture(1000, H)}
     {blob(-20, 40, 150, 4, "accent_wash", "drift", .7)}
     <path d="M40 34V{H - 34}" stroke="{{{{c:accent}}}}" stroke-width="3" stroke-linecap="round"/>
     <circle class="drift2" cx="520" cy="44" r="16" fill="none" stroke="{{{{c:accent_soft}}}}" stroke-dasharray="3 4"/>
@@ -235,7 +236,7 @@ def about(brand):
       {"".join(chip_svg)}
     </g>
   </g>
-  {frame(1000, H, 20)}
+  {frame(1000, H)}
 </svg>"""
 
 
@@ -311,7 +312,7 @@ def pillars(brand):
 
 # ── footer ───────────────────────────────────────────────────────────────
 
-def footer(brand):
+def footer_stage(brand):
     me, cfg = _id(brand), brand.get("footer", {})
     W, H = 1000, 300
     kicker = cfg.get("kicker", "LET'S BUILD SOMETHING")
@@ -339,7 +340,7 @@ def footer(brand):
             '<stop offset="1" stop-color="{{c:night2}}"/></linearGradient>'
             '<linearGradient id="ribbon" x2="1"><stop stop-color="{{c:deep}}"/>'
             '<stop offset="1" stop-color="{{c:night2}}"/></linearGradient>'
-            f'<clipPath id="fclip"><rect width="{W}" height="{H}" rx="20"/></clipPath>')
+            f'<clipPath id="fclip"><rect width="{W}" height="{H}" rx="{radius()}"/></clipPath>')
     label = f"{kicker}. {headline} {sub} " + " · ".join(links)
     return f"""{svg_open(W, H, label, "", defs)}
   <g clip-path="url(#fclip)">
@@ -366,6 +367,274 @@ def footer(brand):
     <g class="rise d4" text-anchor="start" {F_BODY}><g transform="translate(0 {sy + 46})">{"".join(row)}</g></g>
   </g>
 </svg>"""
+
+
+# ── hero: editorial ──────────────────────────────────────────────────────
+
+def hero_editorial(brand):
+    """Magazine cover: a huge name with an accent full stop, hairline rules,
+    three columns of facts, keywords set in small caps along the bottom."""
+    me, cfg = _id(brand), brand.get("hero", {})
+    W, H = 1000, 340
+    name = me["name"]
+    role = cfg.get("kicker") or me.get("role", "")
+    tagline = cfg.get("tagline") or me.get("tagline", "")
+    keywords = cfg.get("ticker") or [i for g in brand.get("stack", []) for i in g["items"]][:8]
+    size = fit_size(name + ".", 900, 96, 44, "bold", -2)
+    tag = wrap(tagline, 300, 15, max_lines=3)
+    facts = [x for x in (me.get("location"), me.get("website"), "@" + me.get("github", "")) if x and x != "@"]
+    issue = cfg.get("issue", "PROFILE · " + str(__import__("datetime").date.today().year))
+    kw = "  /  ".join(k.upper() for k in keywords)
+    col = lambda x, title, lines, d: (
+        f'<g class="rise {d}"><text x="{x}" y="232" font-size="10.5" font-weight="700" letter-spacing="2.4" fill="{{{{c:accent}}}}">{esc(title)}</text>'
+        + "".join(f'<text x="{x}" y="{256 + i * 21}" font-size="15" fill="{{{{c:ink2}}}}">{esc(t)}</text>' for i, t in enumerate(lines)) + "</g>")
+    return f"""{svg_open(W, H, f"{name} — {role}. {tagline}", "", paper(W, H))}
+  <g clip-path="url(#paper-clip)">
+    <rect width="{W}" height="{H}" fill="url(#paper)"/>{texture(W, H)}
+    <g {F_BODY}>
+      <g class="rise d1">
+        <text x="40" y="46" font-size="11" letter-spacing="2.4" fill="{{{{c:ink3}}}}" {F_MONO}>{esc(issue.upper())}</text>
+        <text x="960" y="46" text-anchor="end" font-size="11" letter-spacing="2.4" fill="{{{{c:ink3}}}}" {F_MONO}>{esc(role.upper())}</text>
+      </g>
+      <path class="grow" style="transform-origin:40px 0" d="M40 62H960" stroke="{{{{c:ink}}}}" stroke-width="1.5"/>
+      <text class="rise d2" x="34" y="{80 + size * .82:.0f}" font-size="{size}" font-weight="700" letter-spacing="-2" fill="{{{{c:ink}}}}" {F_DISPLAY}>{esc(name)}<tspan fill="{{{{c:accent}}}}">.</tspan></text>
+      <path class="grow" style="transform-origin:40px 0;animation-delay:.5s" d="M40 204H960" stroke="{{{{c:line}}}}" stroke-width="1.5"/>
+      {col(40, "WHAT I DO", wrap(role, 280, 15, max_lines=3), "d3")}
+      {col(360, "THE PROMISE", tag, "d4")}
+      {col(680, "FIND ME", facts[:3], "d5")}
+      <rect class="grow" style="transform-origin:40px 0;animation-delay:.7s" x="40" y="306" width="48" height="4" fill="{{{{c:accent}}}}"/>
+      <text class="rise d6" x="104" y="312" font-size="10.5" letter-spacing="1.6" fill="{{{{c:ink3}}}}" {F_MONO}>{esc(kw)}</text>
+    </g>
+  </g>
+  {frame(W, H)}
+</svg>"""
+
+
+# ── hero: terminal ───────────────────────────────────────────────────────
+
+def hero_terminal(brand):
+    """A terminal that types the introduction line by line (clip rect grows
+    with steps()), identity on the left over a dot grid."""
+    me, cfg = _id(brand), brand.get("hero", {})
+    W, H = 1000, 340
+    name, role = me["name"], cfg.get("kicker") or me.get("role", "")
+    stack = [i for g in brand.get("stack", []) for i in g["items"]][:4]
+    lines = cfg.get("terminal") or [
+        ["$", "whoami"], ["→", role],
+        ["$", "cat stack.txt"], ["→", " · ".join(stack)],
+        ["$", "echo $CONTACT"], ["→", me.get("website") or me.get("email") or "@" + me.get("github", "")],
+    ]
+    rows, clips, css_rows = [], [], []
+    y = 112
+    for i, (sym, text) in enumerate(lines[:7]):
+        text = text if len(text) <= 40 else text[:39] + "…"
+        prompt = sym == "$"
+        clips.append(f'<clipPath id="l{i}"><rect class="type t{i}" x="562" y="{y - 17}" width="380" height="24"/></clipPath>')
+        rows.append(f'<g clip-path="url(#l{i})"><text x="564" y="{y}" fill="{{{{c:glow}}}}">{esc(sym)} '
+                    f'<tspan fill="{{{{c:{"on_night" if prompt else "on_night2"}}}}}">{esc(text)}</tspan></text></g>')
+        css_rows.append(f".t{i}{{animation-delay:{.6 + i * 1.1:.1f}s}}")
+        last_y, last_len = y, len(text) + 2
+        y += 28 if prompt else 34
+    caret_x = 564 + last_len * 14 * WIDTH_MONO + 4
+    css = ("\n      .type{transform-box:fill-box;transform-origin:left;animation:type 1s steps(30) both}"
+           "\n      @keyframes type{from{transform:scaleX(0)}to{transform:scaleX(1)}}"
+           "\n      .caret{animation:caret 1s steps(1) infinite}@keyframes caret{50%{opacity:0}}"
+           "\n      " + "".join(css_rows) + "\n")
+    name_size = fit_size(name, 460, 46, 26, "bold", -1)
+    return f"""{svg_open(W, H, f"{name} — {role}", css, paper(W, H) + "".join(clips) + '<linearGradient id="term" x2="1" y2="1"><stop stop-color="{{c:night}}"/><stop offset="1" stop-color="{{c:night2}}"/></linearGradient>')}
+  <g clip-path="url(#paper-clip)">
+    <rect width="{W}" height="{H}" fill="url(#paper)"/>{texture(W, H)}
+    <g {F_BODY}>
+      <g class="rise d1"><circle class="live" cx="45" cy="92" r="4.5" fill="{{{{c:live}}}}"/>
+        <text x="58" y="96.5" font-size="12" letter-spacing="2" fill="{{{{c:accent}}}}" {F_MONO}>ONLINE{(" · " + esc(me["location"].upper())) if me.get("location") else ""}</text></g>
+      <text class="rise d2" x="40" y="{118 + name_size}" font-size="{name_size}" font-weight="700" letter-spacing="-1" fill="{{{{c:ink}}}}" {F_DISPLAY}>{esc(name)}</text>
+      <rect class="grow" style="transform-origin:40px 0" x="40" y="{136 + name_size}" width="64" height="4" fill="{{{{c:accent}}}}"/>
+      {"".join(f'<text class="rise d3" x="40" y="{176 + name_size + i * 24}" font-size="15" fill="{{{{c:ink2}}}}">{esc(t)}</text>' for i, t in enumerate(wrap(cfg.get("tagline") or me.get("tagline", ""), 440, 15, max_lines=3)))}
+      <text class="rise d4" x="40" y="300" font-size="12" fill="{{{{c:ink3}}}}" {F_MONO}>$ git clone github.com/{esc(me.get("github", ""))}</text>
+    </g>
+    <g class="float" style="animation-duration:9s">
+      <rect x="532" y="44" width="430" height="256" rx="{min(radius(14), 14)}" fill="url(#term)" stroke="{{{{c:glow}}}}" stroke-opacity=".35"/>
+      <path d="M532 76H962" stroke="{{{{c:glow}}}}" stroke-opacity=".2"/>
+      <circle cx="554" cy="60" r="5" fill="{{{{c:tertiary}}}}"/><circle cx="571" cy="60" r="5" fill="{{{{c:secondary}}}}"/><circle cx="588" cy="60" r="5" fill="{{{{c:accent_soft}}}}"/>
+      <text x="747" y="64" text-anchor="middle" font-size="11" fill="{{{{c:on_night2}}}}" {F_MONO}>~/{esc(me.get("github", ""))} — zsh</text>
+      <g font-size="14" {F_MONO}>{"".join(rows)}
+        <rect class="caret" x="{caret_x:.0f}" y="{last_y - 13}" width="8" height="16" fill="{{{{c:glow}}}}"/></g>
+    </g>
+  </g>
+  {frame(W, H)}
+</svg>"""
+
+
+# ── hero: poster ─────────────────────────────────────────────────────────
+
+def hero_poster(brand):
+    """Bold poster: name stacked huge, ink outlines, hard shadows, flat
+    geometric shapes that float, a solid ink marquee at the bottom."""
+    me, cfg = _id(brand), brand.get("hero", {})
+    W, H, BAND = 1000, 340, 44
+    name, role = me["name"], cfg.get("kicker") or me.get("role", "")
+    words = name.split()
+    lines = [" ".join(words[:-1]), words[-1]] if len(words) > 1 else [name]
+    size = min(fit_size(l.upper(), 560, 78, 34, "caps") for l in lines)
+    keywords = cfg.get("ticker") or [i for g in brand.get("stack", []) for i in g["items"]][:10]
+    items, x = [], 0
+    for k in keywords:
+        items.append(f'<text x="{x:.0f}" y="0">{esc(k.upper())}</text>')
+        x += text_width(k.upper(), 14, "caps", 1.5) + 18
+        items.append(f'<rect x="{x:.0f}" y="-10" width="10" height="10" transform="rotate(45 {x + 5:.0f} -5)" fill="{{{{c:accent_soft}}}}"/>')
+        x += 28
+    run = max(x, W)
+    css = ("\n      .ticker{animation:ticker 26s linear infinite}"
+           f"\n      @keyframes ticker{{to{{transform:translateX(-{run:.0f}px)}}}}\n")
+    chips, cx = [], 40
+    for i, c in enumerate([me.get("website"), "@" + me.get("github", ""), me.get("location")]):
+        if not c or c == "@":
+            continue
+        p, w = pill(cx, 0, c, 13, ("accent_wash", "surface", "surface")[i % 3], "ink", "ink", None, 14, 32)
+        chips.append(p)
+        cx += w + 14
+    name_svg = "".join(f'<text x="38" y="{70 + (i + 1) * size * .92:.0f}" font-size="{size}" font-weight="900" letter-spacing="-1" fill="{{{{c:{"ink" if i == 0 else "accent"}}}}}" {F_DISPLAY}>{esc(l.upper())}</text>'
+                       for i, l in enumerate(lines))
+    top = 70 + len(lines) * size * .92
+    return f"""{svg_open(W, H, f"{name} — {role}", css, paper(W, H))}
+  <g clip-path="url(#paper-clip)">
+    <rect width="{W}" height="{H}" fill="url(#paper)"/>{texture(W, H)}
+    <g class="float"><circle cx="800" cy="130" r="96" fill="{{{{c:accent}}}}" stroke="{{{{c:ink}}}}" stroke-width="3"/></g>
+    <g class="drift"><rect x="840" y="150" width="110" height="110" transform="rotate(12 895 205)" fill="{{{{c:secondary}}}}" stroke="{{{{c:ink}}}}" stroke-width="3"/></g>
+    <g class="drift2"><path d="M650 286 A70 70 0 0 1 790 286Z" fill="{{{{c:tertiary}}}}" stroke="{{{{c:ink}}}}" stroke-width="3"/></g>
+    <g class="twinkle"><path d="M700 60l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="{{{{c:ink}}}}"/></g>
+    <g {F_BODY}>
+      <g class="rise d1"><rect x="40" y="34" width="{text_width(role.upper(), 11, 'caps', 2) + 24:.0f}" height="26" fill="{{{{c:ink}}}}"/>
+        <text x="52" y="51.5" font-size="11" font-weight="700" letter-spacing="2" fill="{{{{c:bg}}}}">{esc(role.upper())}</text></g>
+      <g class="rise d2">{name_svg}</g>
+      <g class="rise d4"><g transform="translate(0 {min(top + 22, H - BAND - 46):.0f})">{"".join(chips)}</g></g>
+    </g>
+    <rect y="{H - BAND}" width="{W}" height="{BAND}" fill="{{{{c:ink}}}}"/>
+    <g class="ticker" font-size="14" font-weight="800" letter-spacing="1.5" fill="{{{{c:bg}}}}" {F_BODY}>
+      <g transform="translate(24 {H - BAND / 2 + 5})">{"".join(items)}</g>
+      <g transform="translate({24 + run:.0f} {H - BAND / 2 + 5})">{"".join(items)}</g>
+    </g>
+  </g>
+  {frame(W, H)}
+</svg>"""
+
+
+# ── footer: plain ────────────────────────────────────────────────────────
+
+def footer_plain(brand):
+    """Footer for every direction but "soft": the call to action on the card
+    paper, links as a list of rows with arrows."""
+    me, cfg = _id(brand), brand.get("footer", {})
+    W, H = 1000, 260
+    kicker = cfg.get("kicker", "Let's build something")
+    headline = cfg.get("headline", "Let's talk?")
+    sub = cfg.get("sub", "")
+    links = (cfg.get("links") or [x for x in (me.get("website"), me.get("linkedin"), me.get("email")) if x])[:4]
+    heads = wrap(headline, 560, 34, "bold", 2)
+    hs = "".join(f'<text x="40" y="{108 + i * 42}" font-size="34" font-weight="700" letter-spacing="-.8" fill="{{{{c:ink}}}}" {F_DISPLAY}>{esc(t)}</text>'
+                 for i, t in enumerate(heads))
+    sy = 108 + len(heads) * 42
+    rows = []
+    row_h = 44
+    y0 = (H - row_h * len(links)) / 2
+    for i, l in enumerate(links):
+        y = y0 + i * row_h
+        rows.append(f'<g class="rise d{i + 2}"><path d="M660 {y + row_h:.0f}H960" stroke="{{{{c:line}}}}"/>'
+                    f'<text x="660" y="{y + 28:.0f}" font-size="14" fill="{{{{c:ink}}}}">{esc(l)}</text>'
+                    f'<path d="M944 {y + 23:.0f}h14m-6-6 6 6-6 6" fill="none" stroke="{{{{c:accent}}}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    label = f"{kicker}. {headline} {sub} " + " · ".join(links)
+    return f"""{svg_open(W, H, label, "", paper(W, H))}
+  <g clip-path="url(#paper-clip)">
+    <rect width="{W}" height="{H}" fill="url(#paper)"/>{texture(W, H)}
+    {blob(560, 250, 90, 2, "accent_wash", "drift", .8)}
+    {sparkle(600, 50, 7, "accent", "twinkle", .4)}
+    <g {F_BODY}>
+      <text class="rise d1" x="40" y="58" font-size="11.5" font-weight="700" letter-spacing="3" fill="{{{{c:accent}}}}">{esc(kicker.upper())}</text>
+      <g class="rise d2">{hs}</g>
+      {f'<text class="rise d3" x="40" y="{sy + 4}" font-size="15" fill="{{{{c:ink2}}}}">{esc(sub)}</text>' if sub else ""}
+      <path d="M620 40V{H - 40}" stroke="{{{{c:line}}}}"/>
+      {"".join(rows)}
+    </g>
+  </g>
+  {frame(W, H)}
+</svg>"""
+
+
+# ── hero: floating cards ─────────────────────────────────────────────────
+
+def hero_cards(brand):
+    """Soft, friendly: text left; on the right a color mesh with a floating
+    profile card (avatar, name, availability), a "currently" note and a badge."""
+    me, cfg = _id(brand), brand.get("hero", {})
+    W, H = 1000, 340
+    name = me["name"]
+    role = cfg.get("kicker") or me.get("role", "")
+    tagline = cfg.get("tagline") or me.get("tagline", "")
+    mono = initials(name, me.get("monogram"))
+    status = cfg.get("status", "Open to new projects")
+    current = cfg.get("currently") or ("Building with " + ", ".join([i for g in brand.get("stack", []) for i in g["items"]][:2]))
+    badge_icon = cfg.get("icon", "spark")
+    name_size = fit_size(name, 480, 56, 30, "bold", -1)
+    tag_lines = wrap(tagline, 450, 17, max_lines=3)
+    chips, cx = [], 40
+    for i, k in enumerate((cfg.get("ticker") or [i for g in brand.get("stack", []) for i in g["items"]])[:4]):
+        p, w = pill(cx, 0, k, 12.5, "surface", "line", "ink2", ("accent", "secondary", "tertiary", "accent")[i])
+        if cx + w > 540:
+            break
+        chips.append(f'<g class="pop" style="animation-delay:{.5 + i * .1:.1f}s"><g transform="translate(0 0)">{p}</g></g>')
+        cx += w + 10
+    R = radius(20)
+    defs = (paper(W, H)
+            + '<linearGradient id="avatar" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{{c:accent}}"/><stop offset="1" stop-color="{{c:secondary}}"/></linearGradient>'
+            + '<filter id="lift" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="{{c:accent_strong}}" flood-opacity=".18"/></filter>')
+    ty = 108 + name_size
+    return f"""{svg_open(W, H, f"{name} — {role}. {tagline}", "", defs)}
+  <g clip-path="url(#paper-clip)">
+    <rect width="{W}" height="{H}" fill="url(#paper)"/>{texture(W, H)}
+    {blob(800, 110, 190, 0, "accent_wash", "drift")}
+    {blob(930, 300, 120, 3, "accent_soft", "drift2", .45)}
+    {blob(600, 320, 90, 5, "accent_wash", "drift2", .9)}
+    {sparkle(560, 70, 8, "accent", "twinkle", .2)}
+    {sparkle(960, 50, 6, "tertiary", "twinkle", 1.3)}
+
+    <g {F_BODY}>
+      <text class="rise d1" x="40" y="78" font-size="12" font-weight="600" letter-spacing="3" fill="{{{{c:accent}}}}">{esc(role.upper())}</text>
+      <text class="rise d2" x="37" y="{84 + name_size}" font-size="{name_size}" font-weight="700" letter-spacing="-1" fill="{{{{c:ink}}}}" {F_DISPLAY}>{esc(name)}</text>
+      <g class="rise d3">{"".join(f'<text x="40" y="{ty + 28 + i * 25}" font-size="17" fill="{{{{c:ink2}}}}">{esc(t)}</text>' for i, t in enumerate(tag_lines))}</g>
+      <g transform="translate(0 {min(ty + 40 + len(tag_lines) * 25, H - 52)})">{"".join(chips)}</g>
+
+      <g class="float"><g filter="url(#lift)">
+        <rect x="640" y="58" width="270" height="168" rx="{R}" fill="{{{{c:surface}}}}" stroke="{{{{c:line}}}}"/>
+        <circle cx="690" cy="110" r="30" fill="url(#avatar)"/>
+        <text x="690" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="{{{{c:surface}}}}" {F_DISPLAY}>{esc(mono)}</text>
+        <text x="734" y="104" font-size="15" font-weight="700" fill="{{{{c:ink}}}}">{esc(name if len(name) <= 18 else name.split()[0])}</text>
+        <text x="734" y="124" font-size="11.5" fill="{{{{c:ink3}}}}">@{esc(me.get("github", ""))}</text>
+        <rect x="662" y="158" width="226" height="1" fill="{{{{c:line}}}}"/>
+        <circle class="live" cx="672" cy="190" r="5" fill="{{{{c:live}}}}"/>
+        <text x="686" y="194.5" font-size="12.5" fill="{{{{c:ink2}}}}">{esc(status)}</text>
+      </g></g>
+      <g class="float" style="animation-delay:-2.5s"><g filter="url(#lift)">
+        <rect x="566" y="214" width="230" height="64" rx="{min(R, 16)}" fill="{{{{c:surface}}}}" stroke="{{{{c:line}}}}"/>
+        <text x="584" y="238" font-size="9.5" font-weight="700" letter-spacing="2" fill="{{{{c:accent}}}}">CURRENTLY</text>
+        <text x="584" y="260" font-size="13" fill="{{{{c:ink}}}}">{esc(current if len(current) <= 28 else current[:27] + "…")}</text>
+      </g></g>
+      <g class="float" style="animation-delay:-4s"><g filter="url(#lift)">
+        <circle cx="918" cy="250" r="34" fill="{{{{c:surface}}}}" stroke="{{{{c:line}}}}"/>
+        {icon(badge_icon, 900, 232, 36, "accent", 2.4)}
+      </g></g>
+    </g>
+  </g>
+  {frame(W, H)}
+</svg>"""
+
+
+def hero(brand):
+    return {"editorial": hero_editorial, "terminal": hero_terminal, "poster": hero_poster,
+            "stage": hero_stage}.get(STYLE.get("hero"), hero_cards)(brand)
+
+
+def footer(brand):
+    return footer_stage(brand) if STYLE.get("footer") == "stage" else footer_plain(brand)
 
 
 GENERATORS = {

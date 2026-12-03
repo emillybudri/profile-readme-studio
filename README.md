@@ -1,151 +1,203 @@
-<a href="#quick-start">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/hero-dark.svg" />
-  <img src="./docs/demo/hero.svg" alt="Sample profile made with Profile README Studio: an animated hero card with a name, role, tagline, monogram and a scrolling ticker of skills" width="100%" />
-</picture>
-</a>
+<p align="right"><strong>Português</strong> · <a href="./README.en.md">English</a></p>
 
 <h1 align="center">Profile README Studio</h1>
 
 <p align="center">
-  <strong>An AI agent skill that designs and builds a GitHub profile README that looks like <em>you</em>.</strong><br/>
-  Custom animated SVG cards · light and dark themes · a daily card for your niche · a live activity panel · zero third-party services.
+  <strong>Uma skill para agentes de IA que desenha e monta um README de perfil do GitHub feito sob medida para <em>você</em>.</strong><br/>
+  Cards SVG animados · uma direção de arte só sua · tema claro e escuro · um card diário do seu nicho · painel de atividade ao vivo · nenhum serviço de terceiros.
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#what-you-get">What you get</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="./skills/profile-readme-studio/references/svg-cookbook.md">SVG cookbook</a> ·
-  <a href="#contributing">Contributing</a>
+  <a href="#quatro-pessoas-quatro-perfis">Exemplos</a> ·
+  <a href="#como-usar">Como usar</a> ·
+  <a href="#como-funciona">Como funciona</a> ·
+  <a href="#configurar-o-github">Configurar o GitHub</a> ·
+  <a href="#perguntas-frequentes">Perguntas</a> ·
+  <a href="#como-contribuir">Contribuir</a>
 </p>
 
 <p align="center">
-  <a href="./LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-4f46e5" /></a>
-  <img alt="Python 3.9+ standard library only" src="https://img.shields.io/badge/python-3.9%2B%20·%20stdlib%20only-0891b2" />
-  <img alt="Works with Claude Code and other agents that load skills" src="https://img.shields.io/badge/agent%20skill-Claude%20Code-e11d48" />
+  <a href="./LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-0f766e" /></a>
+  <img alt="Python 3.9+, só biblioteca padrão" src="https://img.shields.io/badge/python-3.9%2B%20·%20s%C3%B3%20stdlib-c2410c" />
+  <img alt="Funciona com o Claude Code e outros agentes que carregam skills" src="https://img.shields.io/badge/skill-Claude%20Code-7c3aed" />
 </p>
 
 ---
 
-Most profile READMEs are a wall of badges and borrowed stat cards. This skill
-turns your agent into a brand designer and front-end engineer that
-**interviews you, reads your portfolio or a reference image, and draws a
-coherent set of SVG cards** in your colors, your tone and your language,
-then wires up the GitHub Action that keeps them fresh every morning.
+A maioria dos READMEs de perfil é uma parede de badges e cards de estatística
+iguais aos de todo mundo. Esta skill transforma o seu agente num designer de
+marca e dev front-end que **conversa com você, lê o seu portfólio ou uma imagem
+de referência, escolhe ou inventa uma direção de arte para você e desenha só os
+cards que servem ao seu objetivo**, com as suas cores, o seu tom e no seu idioma.
+Depois, configura a automação do GitHub que atualiza tudo sozinha toda manhã.
 
-Everything is yours: plain SVG files and small standard-library Python
-scripts committed to your own profile repository. No external card service
-to go down, rate-limit you or change its look.
+Dois perfis nunca saem iguais. E tudo é seu: arquivos SVG e scripts pequenos em
+Python, sem dependências, guardados no seu próprio repositório.
 
-## What you get
+## Quatro pessoas, quatro perfis
 
-Every card ships in a light and a dark version that follows the viewer's GitHub theme.
+Estas pessoas são fictícias e os perfis foram feitos com a skill. Objetivos,
+nichos e personalidades diferentes geram um visual, um conjunto de cards e um
+card diário diferentes. *(Os números de atividade são dados de exemplo.)*
+
+### Ava · engenheira de produto · direção `soft` · objetivo: ser contratada
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/about-dark.svg" />
-  <img src="./docs/demo/about.svg" alt="About card: kicker, a headline with a highlighted phrase, a short bio and an animated product prototype illustration with a cursor clicking a button" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/ava/hero-dark.svg" />
+  <img src="./docs/demo/ava/hero.svg" alt="Hero da Ava Moreno: papel com degradê suave e manchas de cor, nome e cargo, e cartões flutuantes com o status dela e o que está fazendo agora" width="100%" />
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/stack-dark.svg" />
-  <img src="./docs/demo/stack.svg" alt="Stack card: an app window listing tools grouped by Design, Front-end and Platform, each as a pill with a colored dot" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/ava/daily-dark.svg" />
+  <img src="./docs/demo/ava/daily.svg" alt="Card diário da Ava: princípio de design do dia, Lei da Proximidade, com ilustração" width="100%" />
+</picture>
+
+### Kai · engenheiro de confiabilidade (SRE) · direção `terminal` · objetivo: vaga sênior
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/kai/hero-dark.svg" />
+  <img src="./docs/demo/kai/hero.svg" alt="Hero do Kai Okafor: grade de pontos, letra monoespaçada e um terminal digitando a apresentação dele" width="100%" />
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/pillars-dark.svg" />
-  <img src="./docs/demo/pillars.svg" alt="Principles card: three columns with an icon, an index number, a title and two lines of text" width="100%" />
-</picture>
-
-**A card that changes every day**, matched to your niche: UX laws, CSS
-properties, HTTP status codes, OWASP risks, ML concepts, game-feel tricks,
-algorithms… The skill proposes three ideas that fit you, writes 30+ accurate
-items and can draw a small diagram for each one.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/daily-dark.svg" />
-  <img src="./docs/demo/daily.svg" alt="Daily card: Design principle of the day, Law of Proximity, with an explanation, a source and an illustration" width="100%" />
-</picture>
-
-**A live activity panel** drawn from the GitHub API: profile views (with
-history beyond GitHub's 14-day window), contributions including private work,
-followers or stars, the 52-week calendar, streaks and your real language mix.
-*(Shown here with sample data.)*
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/telemetry-dark.svg" />
-  <img src="./docs/demo/telemetry.svg" alt="Activity panel with sample data: profile views, contributions and followers cards, a contribution calendar, current and best streak, and a language mix bar" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/kai/daily-dark.svg" />
+  <img src="./docs/demo/kai/daily.svg" alt="Card diário do Kai: status HTTP do dia, 429 Too Many Requests, com a referência da RFC" width="100%" />
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/footer-dark.svg" />
-  <img src="./docs/demo/footer.svg" alt="Footer card: a call to action headline with contact links on a dark stage with flowing shapes" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/kai/telemetry-dark.svg" />
+  <img src="./docs/demo/kai/telemetry.svg" alt="Painel de atividade do Kai com dados de exemplo: contribuições, estrelas, seguidores, calendário de contribuições e barra de linguagens" width="100%" />
 </picture>
 
-## Quick start
+### Lena · desenvolvedora de jogos indie · direção `poster` · objetivo: wishlists para o jogo dela
 
-### Claude Code (plugin marketplace)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/lena/hero-dark.svg" />
+  <img src="./docs/demo/lena/hero.svg" alt="Hero da Lena Park: nome enorme em maiúsculas, formas chapadas com contorno grosso e uma faixa escura rolando as habilidades" width="100%" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/lena/daily-dark.svg" />
+  <img src="./docs/demo/lena/daily.svg" alt="Card diário da Lena: truque de game feel do dia, Coyote time" width="100%" />
+</picture>
+
+### Ravi · jornalista de dados · direção `editorial` · objetivo: parcerias com redações
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/ravi/hero-dark.svg" />
+  <img src="./docs/demo/ravi/hero.svg" alt="Hero do Ravi Menon: capa de revista com o nome enorme em serifa, um ponto final colorido e três colunas de informações" width="100%" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/ravi/pillars-dark.svg" />
+  <img src="./docs/demo/ravi/pillars.svg" alt="Card de princípios do Ravi: mostrar a incerteza, legível primeiro, métodos abertos" width="100%" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/demo/ravi/footer-dark.svg" />
+  <img src="./docs/demo/ravi/footer.svg" alt="Rodapé do Ravi: Tem um conjunto de dados que merece uma história? com links de contato" width="100%" />
+</picture>
+
+Para gerar de novo: `python docs/build_demos.py`. Cada persona é um JSON pequeno em [`docs/personas/`](./docs/personas).
+
+## O que você recebe
+
+- 🎨 **Uma direção de arte feita para você.** Quatro direções prontas (`soft`, `editorial`, `terminal`, `poster`) como ponto de partida, e receitas para inventar outras: planta técnica, caderno, pixel, vidro aurora, grid suíço, circuito… Veja as [direções de arte](./skills/profile-readme-studio/references/art-directions.md).
+- 🧩 **Só os cards que fazem sentido.** Um card pode bastar, nove podem ser o certo: hero, sobre, stack, princípios, projetos, serviços, linha do tempo, card diário, atividade, rodapé, ou algo desenhado só para você.
+- 🌗 **Claro e escuro** em todos os cards, seguindo o tema de quem visita.
+- 📅 **Um card que muda todo dia**, do seu nicho: leis de UX, propriedades CSS, status HTTP, riscos da OWASP, conceitos de ML, truques de game feel, tipos de gráfico… A skill sugere três ideias, escreve 30+ itens corretos e pode desenhar uma ilustração para cada um.
+- 📈 **Um painel de atividade ao vivo** com dados da API do GitHub: visitas ao perfil (com histórico além dos 14 dias do GitHub), contribuições inclusive privadas, seguidores ou estrelas, o calendário de 52 semanas, sequências e a sua mistura real de linguagens.
+- 🧭 **O passo a passo do GitHub**: repositório do perfil, permissões da automação, token pessoal, contribuições privadas e a primeira execução.
+
+## Como usar
+
+### 1 · Instale a skill
+
+**No Claude Code**, pelo marketplace de plugins:
 
 ```text
 /plugin marketplace add emillybudri/profile-readme-studio
 /plugin install profile-readme-studio@profile-readme-studio
 ```
 
-### Any agent that loads skills from a folder
+**Em qualquer agente que carrega skills de uma pasta:**
 
 ```bash
 git clone https://github.com/emillybudri/profile-readme-studio
 cp -r profile-readme-studio/skills/profile-readme-studio ~/.claude/skills/
 ```
 
-For Claude.ai, zip the `skills/profile-readme-studio` folder and upload it as a custom skill.
+**No Claude.ai:** compacte a pasta `skills/profile-readme-studio` num `.zip` e envie como skill personalizada.
 
-### Then just ask
+### 2 · Peça
 
-> Build my GitHub profile README. My username is `octocat`.
+> Monte o README do meu perfil do GitHub. Meu usuário é `octocat`.
 
-> Redesign my profile to match my portfolio: https://example.dev, playful tone, in Portuguese.
+> Refaça meu perfil combinando com o meu portfólio: https://exemplo.dev, tom divertido, em português.
 
-> Here is a screenshot of a style I love. Make my README feel like this, with a daily card about Rust.
+> Olha esse print de um estilo que eu amo. Quero meu README com essa vibe, e um card diário sobre Rust.
 
-> Add a "CSS property of the day" card to my profile and set up the token for profile views.
+> Coloque um card de "propriedade CSS do dia" no meu perfil e me ajude a configurar o token das visitas.
 
-## How it works
+### 3 · Responda uma rodada de perguntas
+
+Toda pergunta vem com opções prontas e uma recomendação pensada para você,
+então dá para pular as que quiser:
+
+| Pergunta | Exemplo de opções |
+|---|---|
+| **Objetivo** | ser contratada · clientes freelance · estrelas no seu projeto · seguidores · mostrar sua jornada |
+| **Tom de voz** | caloroso · técnico e preciso · divertido · minimalista (com uma frase de exemplo escrita para você) |
+| **Visual** | duas ou três direções de arte que combinam com você, ou uma referência sua |
+| **Cores** | tiradas do seu portfólio, uma paleta pronta ou o seu hex |
+| **Cards** | o conjunto recomendado para o seu objetivo e os opcionais |
+| **Interativos** | card diário (três ideias do seu nicho), painel de atividade, os dois ou nenhum |
+| **Movimento e idioma** | calmo, animado ou parado · qualquer idioma |
+
+### 4 · Aprove o briefing, veja a prévia e publique
+
+A skill resume tudo num briefing curto, monta os cards, abre uma prévia em
+claro e escuro, corrige o que precisar e só envia para o seu repositório com a
+sua permissão.
+
+## Como funciona
 
 ```
-1  Gather      reads your GitHub profile, current README, top languages,
-               and your portfolio URL or reference image if you give one
-2  Interview   one round: tone, colors, sections, daily card idea, motion, language
-               (every question has a recommended default)
-3  Brief       a 6-line creative brief you approve
-4  Build       fills brand.json, derives an accessible palette, writes the daily items,
-               draws at least one hand-made card, renders and screenshots a preview
-5  Ship        guides you through the repo, workflow permissions, personal token,
-               private contributions and the first run, step by step
+1  Coleta      lê seu perfil do GitHub, o README atual, suas linguagens e,
+               se você mandar, o seu portfólio ou uma imagem de referência
+2  Entrevista  uma rodada: objetivo, tom, visual, cores, cards, card diário,
+               movimento e idioma (toda pergunta tem uma recomendação para você)
+3  Briefing    um resumo curto que você aprova: direção, paleta e plano de cards
+4  Montagem    preenche o brand.json, gera uma paleta acessível, escreve os itens
+               do card diário, desenha os cards que o kit não gera e um card
+               assinatura seu, renderiza e confere uma prévia
+5  Publicação  ensina o repositório, as permissões, o token, as contribuições
+               privadas e a primeira execução, passo a passo
 ```
 
-### The kit that lands in your profile repository
+### O kit que vai para o seu repositório de perfil
 
 ```
-<you>/<you>
-├─ README.md                    generated from brand.json (or hand-edited)
-├─ brand.json                   identity, copy, palette, sections: the single source of truth
-├─ data/daily.json              the daily card items
-├─ assets/                      hero.svg, hero-dark.svg, … (generated)
-│  └─ src/                      your hand-drawn masters (override any generator)
+<você>/<você>
+├─ README.md                    gerado a partir do brand.json (ou editado à mão)
+├─ brand.json                   identidade, textos, estilo, paleta e cards: a fonte da verdade
+├─ data/daily.json              os itens do card diário
+├─ assets/                      hero.svg, hero-dark.svg, … (gerados)
+│  └─ src/                      os seus desenhos à mão (substituem o gerador de mesmo nome)
 ├─ scripts/
-│  ├─ palette.py                one hex in → full light + dark palette, WCAG AA enforced
-│  ├─ build.py                  renders every card in both themes (+ README, + preview.html)
-│  ├─ sections.py · svgkit.py   generators and drawing helpers (blobs, waves, icons, pills…)
-│  ├─ daily.py · telemetry.py   the dynamic cards
-│  └─ check.py                  quality gate: XML, contrast tokens, motion safety, alt text
-└─ .github/workflows/profile.yml   refreshes the daily card and stats every morning
+│  ├─ palette.py                um hex entra → paleta clara e escura com contraste AA garantido
+│  ├─ build.py                  renderiza todos os cards nos dois temas (+ README, + preview.html)
+│  ├─ sections.py · svgkit.py   geradores e peças de desenho (manchas, ondas, ícones, pílulas…)
+│  ├─ daily.py · telemetry.py   os cards dinâmicos
+│  └─ check.py                  conferência: XML, cores, movimento seguro, texto alternativo
+└─ .github/workflows/profile.yml   atualiza o card diário e as estatísticas toda manhã
 ```
 
-### Light and dark from one master
+### Claro e escuro a partir de um só desenho
 
-Masters never contain hex colors, only roles like `{{c:accent}}` or
-`{{c:ink2}}`. The theme engine renders each master twice:
+Os desenhos nunca têm cores fixas, só papéis como `{{c:accent}}` ou
+`{{c:ink2}}`. O motor de temas renderiza cada um duas vezes e o README escolhe
+pelo tema de quem visita:
 
 ```html
 <picture>
@@ -154,95 +206,104 @@ Masters never contain hex colors, only roles like `{{c:accent}}` or
 </picture>
 ```
 
-### Learn to draw your own cards
+### Aprenda a desenhar os seus cards
 
-The [SVG cookbook](./skills/profile-readme-studio/references/svg-cookbook.md)
-explains what GitHub's image sandbox allows, the anatomy and type scale of a
-card, the color roles, the motion vocabulary (and the one bug everyone hits),
-and recipes for every shape. Here they are, rendered:
+O [livro de receitas de SVG](./skills/profile-readme-studio/references/svg-cookbook.md)
+explica o que o GitHub permite dentro de um SVG, a anatomia e a escala de
+tipografia de um card, os papéis de cor, as animações (e o erro que todo mundo
+comete) e receitas de cada forma. Aqui estão elas desenhadas:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./skills/profile-readme-studio/examples/rendered/assets/gallery-dark.svg" />
-  <img src="./skills/profile-readme-studio/examples/rendered/assets/gallery.svg" alt="Recipe gallery: organic blob, layered wave band, monogram with orbit, pills, window chrome, stat card, 24 stroke icons and the motion classes" width="100%" />
+  <img src="./skills/profile-readme-studio/examples/rendered/assets/gallery.svg" alt="Galeria de receitas: mancha orgânica, faixa de ondas, monograma com órbita, pílulas, janela, card de número, 24 ícones e as classes de animação" width="100%" />
 </picture>
 
-A hand-drawn example: a terminal hero that types its introduction, for
-back-end, infra and security profiles
-([source](./skills/profile-readme-studio/examples/hero-terminal.svg)).
+## Configurar o GitHub
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./skills/profile-readme-studio/examples/rendered/assets/hero-terminal-dark.svg" />
-  <img src="./skills/profile-readme-studio/examples/rendered/assets/hero-terminal.svg" alt="Terminal hero example: name and role on a grid background, a terminal window typing whoami, the stack and a call to action" width="100%" />
-</picture>
+A skill guia cada passo, mas o resumo é este:
 
-## Design principles
+1. **Crie o repositório do perfil**: público e com o mesmo nome do seu usuário (`octocat/octocat`).
+2. **Libere a automação**: *Settings → Actions → General → Workflow permissions → Read and write permissions*.
+3. **Opcional, token pessoal** (5 minutos): permite mostrar visitas ao perfil e contribuições privadas. Ele fica só nos *secrets* do seu repositório.
+4. **Opcional, contribuições privadas**: no seu perfil, *Contribution settings → Private contributions*.
+5. **Primeira execução**: *Actions → Profile refresh → Run workflow*. Depois disso, roda sozinha toda manhã.
 
-- **Your voice, your facts.** The skill never invents employers, numbers or projects.
-- **One visual language.** Same canvas, radius, type scale, palette roles and motion on every card.
-- **Accessible by default.** AA contrast in both themes, real alt text, text links, `prefers-reduced-motion` respected.
-- **Honest numbers.** The bot's daily commit never counts toward your contributions.
-- **Owned, not rented.** Standard-library Python and static SVG. Fork it, change it, keep it forever.
+O guia completo, com uma tabela que explica cada mensagem de erro, está em
+[github-setup.md](./skills/profile-readme-studio/references/github-setup.md).
 
-## Use the kit without an agent
+## Usar o kit sem agente
 
 ```bash
-cp -r skills/profile-readme-studio/kit/. ~/code/<you>/      # your profile repo
-cd ~/code/<you>
-python scripts/palette.py "#4f46e5" --write                  # your color
-# edit brand.json and data/daily.json
-python scripts/build.py --demo --readme --preview            # open preview.html
+cp -r skills/profile-readme-studio/kit/. ~/code/<você>/     # seu repositório de perfil
+cd ~/code/<você>
+python scripts/palette.py "#0f766e" --write                 # sua cor
+# edite brand.json e data/daily.json
+python scripts/build.py --demo --readme --preview           # abra o preview.html
 python scripts/check.py
 ```
 
-Then follow [GitHub setup](./skills/profile-readme-studio/references/github-setup.md).
+## Princípios
 
-## FAQ
+- **Sob medida.** O visual e os cards saem do seu objetivo, da sua personalidade e das suas referências, nunca de um modelo pronto.
+- **Sua voz, seus fatos.** A skill nunca inventa empregos, números ou projetos.
+- **Uma linguagem visual.** Mesma largura, cantos, tipografia, cores e movimento em todos os cards.
+- **Acessível por padrão.** Contraste AA nos dois temas, texto alternativo de verdade, links em texto e respeito a quem prefere menos movimento.
+- **Números honestos.** O commit diário da automação nunca conta como contribuição sua.
+- **Seu, não alugado.** Python da biblioteca padrão e SVG estático. Copie, mude e guarde para sempre.
+
+## Perguntas frequentes
 
 <details>
-<summary><strong>Do the animations work on GitHub?</strong></summary>
+<summary><strong>As animações funcionam no GitHub?</strong></summary>
 
-Yes. GitHub renders SVGs through <code>&lt;img&gt;</code>, which runs CSS animations but not
-JavaScript. Every card also stops moving for visitors who prefer reduced motion.
+Sim. O GitHub mostra os SVGs dentro de <code>&lt;img&gt;</code>, que roda animações CSS mas não
+JavaScript. Todos os cards também param de se mexer para quem pediu menos movimento no sistema.
 </details>
 
 <details>
-<summary><strong>Why not use an existing stats card service?</strong></summary>
+<summary><strong>Meu perfil vai ficar parecido com o de outra pessoa?</strong></summary>
 
-They are great, but they look the same on every profile, can be rate-limited or go
-offline, and cannot match your palette in both themes. Here the panel is drawn by
-your own workflow, in your own design.
+Não. A skill escolhe a direção de arte, os cards, os textos e o card diário a partir de
+você, e tem como regra nunca reproduzir a identidade de outra pessoa, nem a dos exemplos daqui.
 </details>
 
 <details>
-<summary><strong>Do I need a token?</strong></summary>
+<summary><strong>Por que não usar um serviço de cards de estatística pronto?</strong></summary>
 
-No. Without one you get public contributions, followers, stars and the language mix.
-A personal token (5 minutes, guided) adds profile views and private contributions.
-It lives only in your repository's secrets.
+Eles são ótimos, mas ficam iguais em todo perfil, podem sair do ar ou atingir limite de uso,
+e não combinam com a sua paleta nos dois temas. Aqui o painel é desenhado pela sua própria
+automação, no seu design.
 </details>
 
 <details>
-<summary><strong>Can I use my own fonts?</strong></summary>
+<summary><strong>Preciso de token?</strong></summary>
 
-SVGs inside <code>&lt;img&gt;</code> cannot load web fonts, so cards use system font stacks you
-can set in <code>brand.json</code>. For a logo or a signature, embed it as an image or convert
-the lettering to paths.
+Não. Sem token você tem contribuições públicas, seguidores, estrelas e linguagens.
+O token pessoal (5 minutos, com guia) adiciona visitas ao perfil e contribuições privadas.
 </details>
 
 <details>
-<summary><strong>Which languages are supported?</strong></summary>
+<summary><strong>Posso usar minhas fontes?</strong></summary>
 
-Any. Copy, alt text, month and weekday names and every panel label are configurable.
+SVGs dentro de <code>&lt;img&gt;</code> não carregam fontes da web, então os cards usam fontes do
+sistema que você escolhe no <code>brand.json</code>. Para um logo ou assinatura, use uma imagem ou
+converta as letras em caminhos.
 </details>
 
-## Contributing
+<details>
+<summary><strong>Quais idiomas funcionam?</strong></summary>
 
-New recipes, daily-card niches, palettes, hand-drawn examples and
-translations of the labels are very welcome. Read
-[CONTRIBUTING.md](./CONTRIBUTING.md) to get started.
+Todos. Textos, texto alternativo, nomes de meses e dias e todos os rótulos do painel são configuráveis.
+</details>
 
-## Credits
+## Como contribuir
 
-Created by [Emilly Budri](https://github.com/emillybudri), extracted from the
-system behind her own profile and generalized so every developer can have one
-that reflects their personality. Released under the [MIT License](./LICENSE).
+Receitas novas, nichos para o card diário, direções de arte, paletas, exemplos
+desenhados à mão e traduções dos rótulos são muito bem-vindos. Leia o
+[CONTRIBUTING.md](./CONTRIBUTING.md) para começar.
+
+## Créditos
+
+Criado por [Emilly Budri](https://github.com/emillybudri), a partir do sistema
+por trás do perfil dela, e generalizado para que cada dev tenha um perfil que
+reflita a própria personalidade. Licença [MIT](./LICENSE).

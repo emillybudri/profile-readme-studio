@@ -1,0 +1,18 @@
+{
+  "palette_seed": ["#ea580c", "#7c3aed", "#0891b2"],
+  "brand": {
+    "identity": {"name": "Lena Park", "github": "lenapark", "role": "Indie game developer",
+      "tagline": "Tiny games with big feelings. Currently shipping a cozy puzzle game about lighthouses.",
+      "location": "Seoul", "website": "lenapark.games", "email": "hi@lenapark.games"},
+    "style": {"direction": "poster"},
+    "hero": {"ticker": ["Godot", "Pixel art", "Game feel", "Shaders", "Level design", "Sound"]},
+    "about": {"kicker": "Now playing", "headline": "Games where every jump feels good.", "highlight": "feels good",
+      "body": "Solo developer since 2019. Two games released, one on the way, and a soft spot for screen shake.", "chips": ["Design", "Code", "Art"]},
+    "daily": {"file": "data/daily.json"},
+    "footer": {"kicker": "Wishlist & say hi", "headline": "Let's make something fun.", "links": ["lenapark.games", "hi@lenapark.games"]},
+    "sections": [{"id": "hero"}, "about", {"id": "daily", "heading": "Game-feel trick of the day"}, "footer"]
+  },
+  "daily": {"label": "Game-feel trick of the day", "footnote": "Juice it or lose it · new trick daily",
+    "items": [{"title": "Coyote time", "icon": "game", "source": "Celeste, Maddy Thorson",
+      "text": "Let the player jump for a few frames after leaving a ledge. Nobody notices it is there; everybody notices when it is not."}]}
+}

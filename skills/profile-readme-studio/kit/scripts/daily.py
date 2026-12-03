@@ -29,7 +29,7 @@ import os
 from datetime import datetime, timedelta, timezone
 
 import theme
-from svgkit import esc, fit_size, icon, paper, frame, sparkle, svg_open, wrap, blob
+from svgkit import STYLE, esc, fit_size, icon, paper, frame, radius, sparkle, svg_open, texture, wrap, blob
 
 ROOT = theme.ROOT
 
@@ -40,8 +40,15 @@ def pick(items, day):
 
 def default_art(item, n, total):
     """Rings, orbiting dot, the icon at the center and a counter badge."""
+    decor = STYLE.get("decor", "organic")
+    backdrop = {
+        "organic": '<ellipse cx="180" cy="85" rx="150" ry="70" fill="{{c:accent_wash}}" opacity=".7"/>',
+        "geometric": '<rect x="110" y="20" width="140" height="130" fill="{{c:accent_wash}}" stroke="{{c:ink}}" stroke-width="2"/>',
+        "lines": '<path d="M20 85H340M180 10V160" stroke="{{c:line}}"/>',
+        "none": "",
+    }.get(decor, "")
     return f"""
-      <ellipse cx="180" cy="85" rx="150" ry="70" fill="{{{{c:accent_wash}}}}" opacity=".7"/>
+      {backdrop}
       {blob(70, 140, 50, 2, "accent_wash", "drift")}
       <g fill="none" stroke="{{{{c:accent_soft}}}}">
         <circle cx="180" cy="85" r="58" stroke-dasharray="3 6"/>
@@ -84,15 +91,15 @@ def build(brand, now=None):
     label = f'{data.get("label", "Of the day")} {date_txt}: {title}. {item["text"]}'
 
     css = ""
-    defs = (paper(1000, H, 24)
+    defs = (paper(1000, H)
             + '<linearGradient id="rule" x1="0" x2="1"><stop stop-color="{{c:accent}}"/><stop offset="1" stop-color="{{c:secondary}}"/></linearGradient>'
-            + f'<clipPath id="box"><rect x="596" y="{(H - 170) / 2:.0f}" width="360" height="170" rx="20"/></clipPath>')
+            + f'<clipPath id="box"><rect x="596" y="{(H - 170) / 2:.0f}" width="360" height="170" rx="{radius(20)}"/></clipPath>')
     art = item.get("art") or default_art(item, n, len(items))
     box_y = (H - 170) / 2
 
     master = f"""{svg_open(1000, H, label, css, defs)}
   <g clip-path="url(#paper-clip)">
-    <rect width="1000" height="{H}" fill="url(#paper)"/>
+    <rect width="1000" height="{H}" fill="url(#paper)"/>{texture(1000, H)}
     {blob(20, H, 130, 5, "accent_wash", "drift", .8)}
     <path d="M18 24V{H - 24}" stroke="{{{{c:accent}}}}" stroke-width="4" stroke-linecap="round"/>
     <path d="M940 1H999V60Z" fill="{{{{c:line}}}}"/>
@@ -106,12 +113,12 @@ def build(brand, now=None):
       <g class="rise d3">{text}{source}</g>
       <text class="rise d4" x="44" y="{H - 26}" font-size="9.5" letter-spacing="1.4" fill="{{{{c:ink3}}}}" font-family="{{{{t:_font.mono}}}}">{esc(data.get("footnote", "").upper())}</text>
       <g class="rise d4">
-        <rect x="596" y="{box_y:.0f}" width="360" height="170" rx="20" fill="{{{{c:surface}}}}" stroke="{{{{c:line}}}}" stroke-width="1.5"/>
+        <rect x="596" y="{box_y:.0f}" width="360" height="170" rx="{radius(20)}" fill="{{{{c:surface}}}}" stroke="{{{{c:line}}}}" stroke-width="1.5"/>
         <g clip-path="url(#box)"><g transform="translate(596 {box_y:.0f})">{art}</g></g>
       </g>
     </g>
   </g>
-  {frame(1000, H, 24)}
+  {frame(1000, H)}
 </svg>"""
     return master
 

@@ -14,6 +14,49 @@ from xml.sax.saxutils import escape
 # so layouts estimate. Values are tuned for Segoe UI / SF / Helvetica.
 WIDTH = {"body": 0.53, "display": 0.56, "bold": 0.60, "mono": 0.61, "caps": 0.68}
 
+MONO_STACK = "'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace"
+SERIF_STACK = "Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif"
+
+# ── art directions ───────────────────────────────────────────────────────
+# A direction is a set of drawing decisions shared by every card. The kit
+# ships four very different starting points; the skill is expected to tune
+# them (brand.json → style) or invent a new one with hand-drawn masters.
+#
+#   radius   corner radius of cards (chips follow it)
+#   bg       "gradient" soft paper · "flat" one surface color
+#   texture  None · "dots" · "grid" · "columns" (editorial hairlines)
+#   decor    "organic" blobs and stars · "geometric" flat shapes · "lines" hairline marks · "none"
+#   frame    "soft" tinted 2px · "hairline" 1px line · "heavy" 3px ink, hard shadows on chips
+#   hero     "cards" · "editorial" · "terminal" · "poster" · "stage" (dark stage with orbit monogram)
+#   footer   "plain" · "stage" (dark stage)
+#   fonts    default font stacks for the direction (brand.json fonts still win)
+STYLES = {
+    "soft": {"radius": 20, "bg": "gradient", "texture": None, "decor": "organic", "frame": "soft",
+             "hero": "cards", "footer": "plain", "fonts": {}},
+    "editorial": {"radius": 4, "bg": "flat", "texture": "columns", "decor": "lines", "frame": "hairline",
+                  "hero": "editorial", "footer": "plain", "fonts": {"display": SERIF_STACK}},
+    "terminal": {"radius": 10, "bg": "flat", "texture": "dots", "decor": "none", "frame": "hairline",
+                 "hero": "terminal", "footer": "plain", "mono_text": True,
+                 "fonts": {"display": MONO_STACK, "body": MONO_STACK}},
+    "poster": {"radius": 0, "bg": "flat", "texture": "grid", "decor": "geometric", "frame": "heavy",
+               "hero": "poster", "footer": "plain", "fonts": {}},
+}
+STYLE = dict(STYLES["soft"])
+
+
+def set_style(brand):
+    """Load the direction named in brand.json → style.direction, then its overrides."""
+    cfg = dict(brand.get("style", {}))
+    base = STYLES.get(cfg.pop("direction", "soft"), STYLES["soft"])
+    STYLE.clear()
+    STYLE.update(base)
+    STYLE.update(cfg)
+    return STYLE
+
+
+def radius(default=20):
+    return STYLE.get("radius", default)
+
 BASE_CSS = """
       .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
       .d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}
@@ -52,6 +95,8 @@ def esc(text):
 
 
 def text_width(text, size, kind="body", spacing=0):
+    if STYLE.get("mono_text") and kind in ("body", "display", "bold"):
+        kind = "mono"
     return len(str(text)) * size * WIDTH[kind] + max(0, len(str(text)) - 1) * spacing
 
 
@@ -95,23 +140,58 @@ def svg_open(width, height, label, css="", extra_defs=""):
             f'  <defs>\n{extra_defs}\n    <style>{BASE_CSS}{css}{REDUCED}    </style>\n  </defs>\n')
 
 
-def paper(width, height, rx=20, gid="paper"):
-    """Soft vertical paper gradient filling the card, plus its clip path."""
-    return (f'<linearGradient id="{gid}" x1="0" y1="0" x2=".8" y2="1">'
-            f'<stop offset="0" stop-color="{{{{c:surface}}}}"/>'
-            f'<stop offset=".55" stop-color="{{{{c:bg}}}}"/>'
-            f'<stop offset="1" stop-color="{{{{c:bg2}}}}"/></linearGradient>'
+def paper(width, height, rx=None, gid="paper"):
+    """Card background (gradient or flat, per direction), texture pattern and clip."""
+    rx = radius() if rx is None else rx
+    if STYLE.get("bg") == "flat":
+        stops = ('<stop offset="0" stop-color="{{c:surface}}"/>'
+                 '<stop offset="1" stop-color="{{c:bg}}"/>')
+    else:
+        stops = ('<stop offset="0" stop-color="{{c:surface}}"/>'
+                 '<stop offset=".55" stop-color="{{c:bg}}"/>'
+                 '<stop offset="1" stop-color="{{c:bg2}}"/>')
+    tex = STYLE.get("texture")
+    pattern = ""
+    if tex == "dots":
+        pattern = ('<pattern id="tex" width="18" height="18" patternUnits="userSpaceOnUse">'
+                   '<circle cx="2" cy="2" r="1.1" fill="{{c:line}}"/></pattern>')
+    elif tex == "grid":
+        pattern = ('<pattern id="tex" width="40" height="40" patternUnits="userSpaceOnUse">'
+                   '<path d="M40 0H0V40" fill="none" stroke="{{c:line}}" stroke-width="1" opacity=".7"/></pattern>')
+    elif tex == "columns":
+        pattern = ('<pattern id="tex" width="83.333" height="10" patternUnits="userSpaceOnUse">'
+                   '<path d="M0 0V10" stroke="{{c:line}}" stroke-width="1" opacity=".55"/></pattern>')
+    return (f'<linearGradient id="{gid}" x1="0" y1="0" x2=".8" y2="1">{stops}</linearGradient>{pattern}'
             f'<clipPath id="{gid}-clip"><rect width="{width}" height="{height}" rx="{rx}"/></clipPath>')
 
 
-def frame(width, height, rx=20):
-    return (f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="{rx - 1}" '
+def texture(width, height):
+    """The direction's texture over the paper (empty when it has none)."""
+    return f'<rect width="{width}" height="{height}" fill="url(#tex)"/>' if STYLE.get("texture") else ""
+
+
+def frame(width, height, rx=None):
+    rx = radius() if rx is None else rx
+    kind = STYLE.get("frame", "soft")
+    if kind == "heavy":
+        return (f'<rect x="1.5" y="1.5" width="{width - 3}" height="{height - 3}" rx="{max(rx - 1.5, 0)}" '
+                f'fill="none" stroke="{{{{c:ink}}}}" stroke-width="3"/>')
+    if kind == "hairline":
+        return (f'<rect x=".75" y=".75" width="{width - 1.5}" height="{height - 1.5}" rx="{max(rx - .75, 0)}" '
+                f'fill="none" stroke="{{{{c:line}}}}" stroke-width="1.5"/>')
+    return (f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="{max(rx - 1, 0)}" '
             f'fill="none" stroke="{{{{c:accent}}}}" stroke-opacity=".18" stroke-width="2"/>')
 
 
 def window_chrome(x, y, w, h, title="", rx=14, fill="surface"):
     """A little app window: rounded card, title bar, three dots."""
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{{{{c:{fill}}}}}" stroke="{{{{c:line}}}}" stroke-width="1.4"/>'
+    rx = min(rx, radius(rx))
+    heavy = STYLE.get("frame") == "heavy"
+    shadow = (f'<rect x="{x + 6}" y="{y + 6}" width="{w}" height="{h}" rx="{rx}" fill="{{{{c:ink}}}}"/>'
+              if heavy and x + w + 6 <= 1000 else "")
+    stroke = 'stroke="{{c:ink}}" stroke-width="2.5"' if heavy else 'stroke="{{c:line}}" stroke-width="1.4"'
+    return (shadow + f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{{{{c:{fill}}}}}" {stroke}/>'
+            + f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{{{{c:{fill}}}}}" stroke="{{{{c:line}}}}" stroke-width="1.4"/>'
             f'<path d="M{x} {y + 34}H{x + w}" stroke="{{{{c:line}}}}" stroke-width="1.2"/>'
             f'<g><circle cx="{x + 20}" cy="{y + 17}" r="4.5" fill="{{{{c:accent}}}}"/>'
             f'<circle cx="{x + 35}" cy="{y + 17}" r="4.5" fill="{{{{c:accent}}}}" opacity=".55"/>'
@@ -123,8 +203,14 @@ def window_chrome(x, y, w, h, title="", rx=14, fill="surface"):
 def pill(x, y, label, size=12, fill="surface", stroke="line", ink="ink2", dot=None, pad=14, h=30):
     w = text_width(label, size) + pad * 2 + (14 if dot else 0)
     tx = x + pad + (14 if dot else 0)
-    out = (f'<rect x="{x}" y="{y}" width="{w:.0f}" height="{h}" rx="{h / 2}" fill="{{{{c:{fill}}}}}" '
-           f'stroke="{{{{c:{stroke}}}}}" stroke-width="1.2"/>')
+    rx = min(h / 2, max(radius(h / 2) * 0.75, 0)) if STYLE.get("radius", 20) < 12 else h / 2
+    out = ""
+    width = 1.2
+    if STYLE.get("frame") == "heavy":
+        out += f'<rect x="{x + 3}" y="{y + 3}" width="{w:.0f}" height="{h}" rx="{rx}" fill="{{{{c:ink}}}}"/>'
+        stroke, width = "ink", 2
+    out += (f'<rect x="{x}" y="{y}" width="{w:.0f}" height="{h}" rx="{rx}" fill="{{{{c:{fill}}}}}" '
+            f'stroke="{{{{c:{stroke}}}}}" stroke-width="{width}"/>')
     if dot:
         out += f'<circle cx="{x + pad + 4}" cy="{y + h / 2}" r="4" fill="{{{{c:{dot}}}}}"/>'
     out += (f'<text x="{tx:.0f}" y="{y + h / 2 + size * 0.36:.1f}" font-size="{size}" '
@@ -133,7 +219,20 @@ def pill(x, y, label, size=12, fill="surface", stroke="line", ink="ink2", dot=No
 
 
 def sparkle(cx, cy, r=6, color="accent", cls="twinkle", delay=0):
-    """Four-point star."""
+    """A small accent mark: four-point star (organic), plus sign (lines),
+    tilted square (geometric) or nothing (none)."""
+    decor = STYLE.get("decor", "organic")
+    if decor == "none":
+        return ""
+    if decor == "lines":
+        return (f'<path class="{cls}" style="animation-delay:{delay}s" d="M{cx - r} {cy}H{cx + r}M{cx} {cy - r}V{cy + r}" '
+                f'stroke="{{{{c:{color}}}}}" stroke-width="1.4"/>')
+    if decor == "geometric":
+        s = r * 1.1
+        return (f'<rect class="{cls}" style="animation-delay:{delay}s" x="{cx - s / 2}" y="{cy - s / 2}" width="{s}" height="{s}" '
+                f'transform="rotate(45 {cx} {cy})" fill="{{{{c:{color}}}}}"/>' if cls != "twinkle" else
+                f'<g class="{cls}" style="animation-delay:{delay}s"><rect x="{cx - s / 2}" y="{cy - s / 2}" width="{s}" height="{s}" '
+                f'transform="rotate(45 {cx} {cy})" fill="{{{{c:{color}}}}}"/></g>')
     k = r * 0.28
     return (f'<path class="{cls}" style="animation-delay:{delay}s" fill="{{{{c:{color}}}}}" '
             f'd="M{cx} {cy - r} Q{cx + k} {cy - k} {cx + r} {cy} Q{cx + k} {cy + k} {cx} {cy + r} '
@@ -141,8 +240,15 @@ def sparkle(cx, cy, r=6, color="accent", cls="twinkle", delay=0):
 
 
 def blob(cx, cy, r, seed=0, fill="accent_wash", cls="drift", opacity=1):
-    """Organic closed shape built from 6 smooth curves around a center."""
+    """Organic closed shape built from 6 smooth curves around a center.
+    In other directions: a flat circle (geometric) or nothing (lines, none)."""
     import math
+    decor = STYLE.get("decor", "organic")
+    if decor in ("lines", "none"):
+        return ""
+    if decor == "geometric":
+        return (f'<g class="{cls}"><circle cx="{cx}" cy="{cy}" r="{r * .8:.0f}" fill="{{{{c:{fill}}}}}" '
+                f'opacity="{opacity}"/></g>')
     wobble = [1.0, 0.82, 1.12, 0.9, 1.05, 0.86, 1.1, 0.95]
     pts = []
     n = 6

@@ -67,8 +67,12 @@ def resolve(svg, brand, mode):
 
 
 def fonts(brand):
+    """Font stacks: brand.json fonts > the art direction's fonts > defaults.
+    Also activates the art direction for the generators."""
+    import svgkit
+    style = svgkit.set_style(brand)
     custom = brand.get("fonts", {})
-    return {k: custom.get(k) or v for k, v in FONT_STACKS.items()}
+    return {k: custom.get(k) or style.get("fonts", {}).get(k) or v for k, v in FONT_STACKS.items()}
 
 
 def render(name, master, brand=None, root=ROOT):

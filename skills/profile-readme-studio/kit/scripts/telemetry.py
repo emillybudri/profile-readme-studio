@@ -26,7 +26,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 import theme
-from svgkit import esc, frame, paper, svg_open, text_width
+from svgkit import esc, frame, paper, radius, svg_open, text_width, texture
 
 ROOT = theme.ROOT
 USER = os.environ.get("GH_USER") or ""
@@ -185,7 +185,8 @@ def demo_data():
     total = sum(x["contributionCount"] for w in weeks for x in w["contributionDays"])
     profile = {"followers": 1284, "public_repos": 48}
     mix = {"TypeScript": 540, "CSS": 180, "JavaScript": 140, "Python": 90, "MDX": 30}
-    return profile, [], {"totalContributions": total, "weeks": weeks, "private": 0}, (18400, 312), mix
+    sample_repos = [{"stargazers_count": n} for n in (812, 240, 96, 31, 7)]
+    return profile, sample_repos, {"totalContributions": total, "weeks": weeks, "private": 0}, (18400, 312), mix
 
 
 # ── drawing ──────────────────────────────────────────────────────────────
@@ -193,7 +194,7 @@ def demo_data():
 def stat(x, label, value, foot, color, delay, font):
     return f"""
     <g class="rise" style="animation-delay:{delay}s">
-      <rect x="{x}" y="22" width="294" height="96" rx="20" fill="{{{{c:surface}}}}" stroke="{{{{c:{color}}}}}" stroke-opacity=".35" stroke-width="1.5"/>
+      <rect x="{x}" y="22" width="294" height="96" rx="{radius(20)}" fill="{{{{c:surface}}}}" stroke="{{{{c:{color}}}}}" stroke-opacity=".35" stroke-width="1.5"/>
       <circle cx="{x + 26}" cy="50" r="4.5" fill="{{{{c:{color}}}}}"/>
       <text x="{x + 40}" y="54" font-size="10" font-weight="600" letter-spacing="2.2" fill="{{{{c:{color}}}}}">{esc(label)}</text>
       <text x="{x + 24}" y="98" font-size="34" font-weight="700" letter-spacing="-.5" fill="{{{{c:ink}}}}" font-family="{font}">{esc(value)}</text>
@@ -306,9 +307,9 @@ def build(brand):
     H = 448
     label = (f"GitHub activity of {USER}: " + ", ".join(f"{v[0].title()} {v[1]}" for v in (values[k] for k in wanted))
              + f". {streak_txt}.")
-    return f"""{svg_open(1000, H, label, css, paper(1000, H, 24))}
+    return f"""{svg_open(1000, H, label, css, paper(1000, H))}
   <g clip-path="url(#paper-clip)">
-    <rect width="1000" height="{H}" fill="url(#paper)"/>
+    <rect width="1000" height="{H}" fill="url(#paper)"/>{texture(1000, H)}
     <g font-family="{{{{t:_font.body}}}}">
       {cards}
       <text x="76" y="150" font-size="10" font-weight="600" letter-spacing="2.2" fill="{{{{c:accent}}}}">{esc(L.get("calendar", "CONTRIBUTION CALENDAR"))}</text>
@@ -324,7 +325,7 @@ def build(brand):
       <text x="58" y="431.5" font-size="9" letter-spacing="1.2" fill="{{{{c:ink3}}}}" font-family="{{{{t:_font.mono}}}}">{esc(L.get("updated", "UPDATED"))} {esc(stamp)}</text>
     </g>
   </g>
-  {frame(1000, H, 24)}
+  {frame(1000, H)}
 </svg>"""
 
 

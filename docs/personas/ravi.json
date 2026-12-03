@@ -1,0 +1,23 @@
+{
+  "palette_seed": ["#c2410c", "#0f766e", "#7c3aed"],
+  "brand": {
+    "identity": {"name": "Ravi Menon", "github": "ravimenon", "role": "Data journalist · Front-end engineer",
+      "tagline": "I turn public data into stories people can read, explore and trust.",
+      "location": "Bengaluru", "website": "ravimenon.news", "linkedin": "in/ravimenon", "email": "ravi@ravimenon.news"},
+    "style": {"direction": "editorial"},
+    "hero": {"issue": "Portfolio · Vol. 7", "ticker": ["D3.js", "Svelte", "Python", "Maps", "Open data", "Accessibility"]},
+    "about": {"kicker": "The beat", "headline": "Numbers are only news when someone can understand them.", "highlight": "understand them",
+      "body": "Seven years in newsrooms building interactive graphics, election dashboards and the tools reporters use to check their own math.", "chips": ["Reporting", "Graphics", "Tools"]},
+    "pillars": [
+      {"title": "Show the uncertainty", "icon": "chart", "text": "Every chart carries its margin of error. Readers can handle nuance when you draw it."},
+      {"title": "Readable first", "icon": "book", "text": "If it fails on a phone with a slow connection, it fails the reader who needs it most."},
+      {"title": "Open methods", "icon": "globe", "text": "Code and data go public with the story, so anyone can check the work."}],
+    "daily": {"file": "data/daily.json", "date_format": "%d %b %Y"},
+    "footer": {"kicker": "Tips & collaborations", "headline": "Have a dataset that deserves a story?", "sub": "Reporters, researchers and newsrooms welcome.",
+      "links": ["ravimenon.news", "in/ravimenon", "ravi@ravimenon.news"]},
+    "sections": [{"id": "hero"}, "about", {"id": "pillars", "heading": "How I work"}, {"id": "daily", "heading": "Chart of the day"}, "footer"]
+  },
+  "daily": {"label": "Chart of the day", "footnote": "A new chart type every morning",
+    "items": [{"title": "Slope chart", "icon": "chart", "source": "Edward Tufte",
+      "text": "Two columns, one line per item: the best way to show change between exactly two moments. Steep lines pull the eye to what moved most."}]}
+}

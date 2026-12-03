@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="346" viewBox="0 0 1000 346" role="img" aria-label="The beat: Numbers are only news when someone can understand them. Seven years in newsrooms building interactive graphics, election dashboards and the tools reporters use to check their own math.">
+  <title>The beat: Numbers are only news when someone can understand them. Seven years in newsrooms building interactive graphics, election dashboards and the tools reporters use to check their own math.</title>
+  <defs>
+<linearGradient id="paper" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fefdfc"/><stop offset="1" stop-color="#fdf8f6"/></linearGradient><pattern id="tex" width="83.333" height="10" patternUnits="userSpaceOnUse"><path d="M0 0V10" stroke="#f3d9ce" stroke-width="1" opacity=".55"/></pattern><clipPath id="paper-clip"><rect width="1000" height="346" rx="4"/></clipPath><linearGradient id="cardArt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8f3009"/><stop offset=".6" stop-color="#be400c"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+    <style>
+      .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+      .d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}
+      .d4{animation-delay:.38s}.d5{animation-delay:.48s}.d6{animation-delay:.58s}
+      @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+      .drift{animation:drift 14s ease-in-out infinite}
+      .drift2{animation:drift2 18s ease-in-out infinite}
+      @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-12px)}}
+      @keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,10px) scale(1.06)}}
+      .float{animation:float 7s ease-in-out infinite}
+      @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+      .twinkle{animation:twinkle 4s ease-in-out infinite}
+      @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+      .live{animation:live 2.4s ease-in-out infinite}
+      @keyframes live{0%,100%{opacity:1}50%{opacity:.25}}
+      .spin{animation:spin 40s linear infinite}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      .pop{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both;transform-box:fill-box;transform-origin:center}
+      @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+      .grow{animation:grow 1.1s cubic-bezier(.16,1,.3,1) .3s both}
+      @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+      .draw{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.2s ease-out .3s forwards}
+      @keyframes draw{to{stroke-dashoffset:0}}
+
+      .cursor{animation:cursor 6s cubic-bezier(.6,0,.3,1) infinite}
+      @keyframes cursor{0%{transform:translate(-160px,-120px);opacity:0}15%{opacity:1}45%,70%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+      .ripple{opacity:0;transform-origin:center;transform-box:fill-box;animation:ripple 6s ease-out infinite}
+      @keyframes ripple{0%,44%{opacity:0;transform:scale(.6)}48%{opacity:.9}70%,100%{opacity:0;transform:scale(1.8)}}
+
+      @media (prefers-reduced-motion: reduce){
+        *{animation:none !important}
+        .draw{stroke-dashoffset:0}
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#paper-clip)">
+    <rect width="1000" height="346" fill="url(#paper)"/><rect width="1000" height="346" fill="url(#tex)"/>
+
+    <path d="M40 34V312" stroke="#be400c" stroke-width="3" stroke-linecap="round"/>
+    <circle class="drift2" cx="520" cy="44" r="16" fill="none" stroke="#dd9679" stroke-dasharray="3 4"/>
+    <g font-family="'Segoe UI', 'SF Pro Text', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+      <text class="rise d1" x="64" y="62" font-size="12" font-weight="600" letter-spacing="3" fill="#be400c">THE BEAT</text>
+      <g class="rise d2"><text x="64" y="112" font-size="30" font-weight="700" letter-spacing="-.6" fill="#130601" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">Numbers are only news when</text><text x="64" y="150" font-size="30" font-weight="700" letter-spacing="-.6" fill="#130601" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">someone can understand</text><text x="64" y="188" font-size="30" font-weight="700" letter-spacing="-.6" fill="#130601" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">them.</text></g>
+      <g class="rise d3"><text x="64" y="240" font-size="15" fill="#5e5754">Seven years in newsrooms building interactive graphics,</text><text x="64" y="264" font-size="15" fill="#5e5754">election dashboards and the tools reporters use to check</text><text x="64" y="288" font-size="15" fill="#5e5754">their own math.</text></g>
+      <g class="rise d4">
+    <g class="float" style="animation-duration:9s">
+      <rect x="586" y="55.0" width="380" height="236" rx="4" fill="#fefdfc" stroke="#f3d9ce" stroke-width="1.4"/><rect x="586" y="55.0" width="380" height="236" rx="4" fill="#fefdfc" stroke="#f3d9ce" stroke-width="1.4"/><path d="M586 89.0H966" stroke="#f3d9ce" stroke-width="1.2"/><g><circle cx="606" cy="72.0" r="4.5" fill="#be400c"/><circle cx="621" cy="72.0" r="4.5" fill="#be400c" opacity=".55"/><circle cx="636" cy="72.0" r="4.5" fill="#be400c" opacity=".28"/></g>
+      <rect x="604" y="105.0" width="70" height="170" rx="10" fill="#fbf4f0"/>
+      <rect x="616" y="121.0" width="46" height="8" rx="4" fill="#f3d9ce"/><rect x="616" y="145.0" width="40" height="8" rx="4" fill="#f3d9ce"/><rect x="616" y="169.0" width="34" height="8" rx="4" fill="#f3d9ce"/><rect x="616" y="193.0" width="28" height="8" rx="4" fill="#f3d9ce"/><rect x="616" y="217.0" width="22" height="8" rx="4" fill="#f3d9ce"/>
+      <rect x="690" y="105.0" width="258" height="96" rx="12" fill="url(#cardArt)"/>
+
+      <path class="twinkle" style="animation-delay:0.4s" d="M717 135.0H735M726 126.0V144.0" stroke="#fcf6f3" stroke-width="1.4"/>
+      <rect x="690" y="215.0" width="170" height="10" rx="5" fill="#130601" opacity=".75"/>
+      <rect x="690" y="235.0" width="220" height="8" rx="4" fill="#f3d9ce"/>
+      <rect x="690" y="251.0" width="150" height="8" rx="4" fill="#f3d9ce"/>
+      <rect x="872" y="245.0" width="76" height="28" rx="14" fill="#be400c"/>
+      <text x="910" y="263.0" text-anchor="middle" font-size="11" font-weight="700" fill="#fefdfc">GO</text>
+      <circle class="ripple" cx="910" cy="259.0" r="14" fill="none" stroke="#be400c" stroke-width="2"/>
+      <g class="cursor"><path transform="translate(922 261.0) scale(.5)" d="M10 6v30l8-7 6 13 6-3-6-12h11L10 6Z" fill="#130601" stroke="#fefdfc" stroke-width="2.5"/></g>
+    </g></g>
+      <g class="float" style="animation-delay:-0s"><g class="pop" style="animation-delay:0.6s"><g transform="translate(560 52)"><rect x="0" y="0" width="99" height="30" rx="3.0" fill="#fefdfc" stroke="#f3d9ce" stroke-width="1.2"/><circle cx="18" cy="15.0" r="4" fill="#be400c"/><text x="28" y="19.3" font-size="12" fill="#130601">Reporting</text></g></g></g><g class="float" style="animation-delay:-2s"><g class="pop" style="animation-delay:0.75s"><g transform="translate(880 96)"><rect x="0" y="0" width="93" height="30" rx="3.0" fill="#fefdfc" stroke="#f3d9ce" stroke-width="1.2"/><circle cx="18" cy="15.0" r="4" fill="#0f766e"/><text x="28" y="19.3" font-size="12" fill="#130601">Graphics</text></g></g></g><g class="float" style="animation-delay:-4s"><g class="pop" style="animation-delay:0.8999999999999999s"><g transform="translate(600 294)"><rect x="0" y="0" width="74" height="30" rx="3.0" fill="#fefdfc" stroke="#f3d9ce" stroke-width="1.2"/><circle cx="18" cy="15.0" r="4" fill="#7c3aed"/><text x="28" y="19.3" font-size="12" fill="#130601">Tools</text></g></g></g>
+    </g>
+  </g>
+  <rect x=".75" y=".75" width="998.5" height="344.5" rx="3.25" fill="none" stroke="#f3d9ce" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-label="Lena Park — Indie game developer">
+  <title>Lena Park — Indie game developer</title>
+  <defs>
+<linearGradient id="paper" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#150801"/><stop offset="1" stop-color="#0e0501"/></linearGradient><pattern id="tex" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#461a04" stroke-width="1" opacity=".7"/></pattern><clipPath id="paper-clip"><rect width="1000" height="340" rx="0"/></clipPath>
+    <style>
+      .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+      .d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}
+      .d4{animation-delay:.38s}.d5{animation-delay:.48s}.d6{animation-delay:.58s}
+      @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+      .drift{animation:drift 14s ease-in-out infinite}
+      .drift2{animation:drift2 18s ease-in-out infinite}
+      @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-12px)}}
+      @keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,10px) scale(1.06)}}
+      .float{animation:float 7s ease-in-out infinite}
+      @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+      .twinkle{animation:twinkle 4s ease-in-out infinite}
+      @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+      .live{animation:live 2.4s ease-in-out infinite}
+      @keyframes live{0%,100%{opacity:1}50%{opacity:.25}}
+      .spin{animation:spin 40s linear infinite}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      .pop{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both;transform-box:fill-box;transform-origin:center}
+      @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+      .grow{animation:grow 1.1s cubic-bezier(.16,1,.3,1) .3s both}
+      @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+      .draw{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.2s ease-out .3s forwards}
+      @keyframes draw{to{stroke-dashoffset:0}}
+
+      .ticker{animation:ticker 26s linear infinite}
+      @keyframes ticker{to{transform:translateX(-1000px)}}
+
+      @media (prefers-reduced-motion: reduce){
+        *{animation:none !important}
+        .draw{stroke-dashoffset:0}
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#paper-clip)">
+    <rect width="1000" height="340" fill="url(#paper)"/><rect width="1000" height="340" fill="url(#tex)"/>
+    <g class="float"><circle cx="800" cy="130" r="96" fill="#f05606" stroke="#fef8f5" stroke-width="3"/></g>
+    <g class="drift"><rect x="840" y="150" width="110" height="110" transform="rotate(12 895 205)" fill="#915af0" stroke="#fef8f5" stroke-width="3"/></g>
+    <g class="drift2"><path d="M650 286 A70 70 0 0 1 790 286Z" fill="#0891b2" stroke="#fef8f5" stroke-width="3"/></g>
+    <g class="twinkle"><path d="M700 60l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="#fef8f5"/></g>
+    <g font-family="'Segoe UI', 'SF Pro Text', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+      <g class="rise d1"><rect x="40" y="34" width="212" height="26" fill="#fef8f5"/>
+        <text x="52" y="51.5" font-size="11" font-weight="700" letter-spacing="2" fill="#0e0501">INDIE GAME DEVELOPER</text></g>
+      <g class="rise d2"><text x="38" y="142" font-size="78" font-weight="900" letter-spacing="-1" fill="#fef8f5" font-family="'Segoe UI Variable Display', 'Segoe UI', 'SF Pro Display', -apple-system, 'Helvetica Neue', Arial, sans-serif">LENA</text><text x="38" y="214" font-size="78" font-weight="900" letter-spacing="-1" fill="#f05606" font-family="'Segoe UI Variable Display', 'Segoe UI', 'SF Pro Display', -apple-system, 'Helvetica Neue', Arial, sans-serif">PARK</text></g>
+      <g class="rise d4"><g transform="translate(0 236)"><rect x="43" y="3" width="124" height="32" rx="0.0" fill="#fef8f5"/><rect x="40" y="0" width="124" height="32" rx="0.0" fill="#331303" stroke="#fef8f5" stroke-width="2"/><text x="54" y="20.7" font-size="13" fill="#fef8f5">lenapark.games</text><rect x="181.46" y="3" width="90" height="32" rx="0.0" fill="#fef8f5"/><rect x="178.46" y="0" width="90" height="32" rx="0.0" fill="#150801" stroke="#fef8f5" stroke-width="2"/><text x="192" y="20.7" font-size="13" fill="#fef8f5">@lenapark</text><rect x="285.47" y="3" width="62" height="32" rx="0.0" fill="#fef8f5"/><rect x="282.47" y="0" width="62" height="32" rx="0.0" fill="#150801" stroke="#fef8f5" stroke-width="2"/><text x="296" y="20.7" font-size="13" fill="#fef8f5">Seoul</text></g></g>
+    </g>
+    <rect y="296" width="1000" height="44" fill="#fef8f5"/>
+    <g class="ticker" font-size="14" font-weight="800" letter-spacing="1.5" fill="#0e0501" font-family="'Segoe UI', 'SF Pro Text', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+      <g transform="translate(24 323.0)"><text x="0" y="0">GODOT</text><rect x="72" y="-10" width="10" height="10" transform="rotate(45 77 -5)" fill="#b04209"/><text x="100" y="0">PIXEL ART</text><rect x="215" y="-10" width="10" height="10" transform="rotate(45 220 -5)" fill="#b04209"/><text x="243" y="0">GAME FEEL</text><rect x="359" y="-10" width="10" height="10" transform="rotate(45 364 -5)" fill="#b04209"/><text x="387" y="0">SHADERS</text><rect x="481" y="-10" width="10" height="10" transform="rotate(45 486 -5)" fill="#b04209"/><text x="509" y="0">LEVEL DESIGN</text><rect x="657" y="-10" width="10" height="10" transform="rotate(45 662 -5)" fill="#b04209"/><text x="685" y="0">SOUND</text><rect x="757" y="-10" width="10" height="10" transform="rotate(45 762 -5)" fill="#b04209"/></g>
+      <g transform="translate(1024 323.0)"><text x="0" y="0">GODOT</text><rect x="72" y="-10" width="10" height="10" transform="rotate(45 77 -5)" fill="#b04209"/><text x="100" y="0">PIXEL ART</text><rect x="215" y="-10" width="10" height="10" transform="rotate(45 220 -5)" fill="#b04209"/><text x="243" y="0">GAME FEEL</text><rect x="359" y="-10" width="10" height="10" transform="rotate(45 364 -5)" fill="#b04209"/><text x="387" y="0">SHADERS</text><rect x="481" y="-10" width="10" height="10" transform="rotate(45 486 -5)" fill="#b04209"/><text x="509" y="0">LEVEL DESIGN</text><rect x="657" y="-10" width="10" height="10" transform="rotate(45 662 -5)" fill="#b04209"/><text x="685" y="0">SOUND</text><rect x="757" y="-10" width="10" height="10" transform="rotate(45 762 -5)" fill="#b04209"/></g>
+    </g>
+  </g>
+  <rect x="1.5" y="1.5" width="997" height="337" rx="0" fill="none" stroke="#fef8f5" stroke-width="3"/>
+</svg>

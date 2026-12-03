@@ -1,0 +1,5 @@
+{
+  "palette_seed": ["#0f766e", "#f59e0b", "#e11d48"],
+  "brand": {"style": {"direction": "soft"}, "hero": {"status": "Open to product roles", "currently": "Design tokens v3", "icon": "palette"}},
+  "use_kit_sample": true
+}

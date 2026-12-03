@@ -5,10 +5,30 @@ so a person who answers nothing still gets a great result. Write the sample
 lines **for this person** (their name, role, stack), not generic ones.
 
 When the AskUserQuestion tool exists, use it (max 4 questions per call, so
-split into two calls: identity & look, then content & motion). Otherwise
-ask in one numbered message.
+split into two calls: goal, tone, look and colors; then cards, interactive
+pieces, motion and language). Otherwise ask in one numbered message.
+
+Tailor the options and the recommended default to what you learned in the
+gathering step. The tables below are a menu, not the answer.
 
 ---
+
+## 0 · Goal
+
+"When someone opens your profile, what should they do next?" Options:
+**hire you** · **hire you as a freelancer** · **use or star your project** ·
+**read or follow your content** · **see your learning journey** · **just get to
+know you**. The goal drives the card plan (see `art-directions.md`, Part 2).
+
+## 0.5 · Look
+
+Propose two or three art directions that fit them (`art-directions.md`),
+each in one line with why it fits, plus "something else (describe or send a
+reference)". Example for a data journalist:
+
+> 1. **Editorial** *(recommended)*: magazine cover, serif headline, hairline columns. Feels like your bylines.
+> 2. **Blueprint**: technical drawing of a chart, grid paper, labels in mono.
+> 3. **Soft**: friendly floating cards. Warmer, less "newsroom".
 
 ## 1 · Tone of voice
 
@@ -52,9 +72,10 @@ Whatever they choose, run `scripts/palette.py` and show the contrast report.
 If a brand color fails contrast, palette.py darkens/lightens it for text;
 tell them, and keep the original for large shapes if they insist.
 
-## 3 · Sections
+## 3 · Cards
 
-Default order (recommended), all optional:
+Recommend the set that serves their goal (`art-directions.md`, Part 2), usually
+3–6 cards. Everything is optional and the order is theirs. The kit generates:
 
 1. **Hero**: name, role, one-line promise, monogram or logo, scrolling ticker of skills.
 2. **About**: kicker, 1–3 line headline with one highlighted phrase, short body, an illustration.
@@ -103,6 +124,8 @@ Any language. Use it for all card text, alt text and README headings. Set
 
 ## Defaults when the person says "just make it look good"
 
-Warm & confident · palette from their portfolio, else Indigo Night · all
-seven sections · daily card = your best niche match · lively motion · the
-language of their bio.
+Goal "get to know me" · the direction that best matches their bio and niche ·
+warm & confident tone · palette from their portfolio, else a curated palette
+that fits the direction · hero, about, one card about their work, footer ·
+daily card only if their niche has an obvious one · lively motion · the
+language of their bio. Still make the hero personal.

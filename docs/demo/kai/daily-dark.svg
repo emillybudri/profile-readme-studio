@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="283" viewBox="0 0 1000 283" role="img" aria-label="HTTP status of the day 2026.12.03: 429 Too Many Requests. The client is being rate limited. Send a Retry-After header so well-behaved clients back off instead of hammering you.">
+  <title>HTTP status of the day 2026.12.03: 429 Too Many Requests. The client is being rate limited. Send a Retry-After header so well-behaved clients back off instead of hammering you.</title>
+  <defs>
+<linearGradient id="paper" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#020f07"/><stop offset="1" stop-color="#010a04"/></linearGradient><pattern id="tex" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#073116"/></pattern><clipPath id="paper-clip"><rect width="1000" height="283" rx="10"/></clipPath><linearGradient id="rule" x1="0" x2="1"><stop stop-color="#12a749"/><stop offset="1" stop-color="#0891b2"/></linearGradient><clipPath id="box"><rect x="596" y="56" width="360" height="170" rx="10"/></clipPath>
+    <style>
+      .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+      .d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}
+      .d4{animation-delay:.38s}.d5{animation-delay:.48s}.d6{animation-delay:.58s}
+      @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+      .drift{animation:drift 14s ease-in-out infinite}
+      .drift2{animation:drift2 18s ease-in-out infinite}
+      @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-12px)}}
+      @keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,10px) scale(1.06)}}
+      .float{animation:float 7s ease-in-out infinite}
+      @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+      .twinkle{animation:twinkle 4s ease-in-out infinite}
+      @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+      .live{animation:live 2.4s ease-in-out infinite}
+      @keyframes live{0%,100%{opacity:1}50%{opacity:.25}}
+      .spin{animation:spin 40s linear infinite}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      .pop{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both;transform-box:fill-box;transform-origin:center}
+      @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+      .grow{animation:grow 1.1s cubic-bezier(.16,1,.3,1) .3s both}
+      @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+      .draw{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.2s ease-out .3s forwards}
+      @keyframes draw{to{stroke-dashoffset:0}}
+
+      @media (prefers-reduced-motion: reduce){
+        *{animation:none !important}
+        .draw{stroke-dashoffset:0}
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#paper-clip)">
+    <rect width="1000" height="283" fill="url(#paper)"/><rect width="1000" height="283" fill="url(#tex)"/>
+
+    <path d="M18 24V259" stroke="#12a749" stroke-width="4" stroke-linecap="round"/>
+    <path d="M940 1H999V60Z" fill="#073116"/>
+    <g font-family="'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">
+      <g class="rise d1">
+        <circle class="live" cx="49" cy="52" r="4.5" fill="#4ade80"/>
+        <text x="62" y="56.5" font-size="11.5" font-weight="600" letter-spacing="3" fill="#12a749">HTTP STATUS OF THE DAY · 2026.12.03</text>
+      </g>
+      <text class="rise d2" x="42" y="112" font-size="30" font-weight="700" letter-spacing="-.4" fill="#f6fbf8" font-family="'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">429 Too Many Requests</text>
+      <rect class="rise d3 grow" style="transform-origin:44px 0" x="44" y="126" width="80" height="4" rx="2" fill="url(#rule)"/>
+      <g class="rise d3"><text x="44" y="150" font-size="14.5" fill="#c5e8d2">The client is being rate limited. Send a Retry-After</text><text x="44" y="173" font-size="14.5" fill="#c5e8d2">header so well-behaved clients back off instead of</text><text x="44" y="196" font-size="14.5" fill="#c5e8d2">hammering you.</text><text x="44" y="225" font-size="12" font-style="italic" fill="#a2dab7">— RFC 6585</text></g>
+      <text class="rise d4" x="44" y="257" font-size="9.5" letter-spacing="1.4" fill="#a2dab7" font-family="'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">CURL -I LIFE · ROTATES DAILY</text>
+      <g class="rise d4">
+        <rect x="596" y="56" width="360" height="170" rx="10" fill="#020f07" stroke="#073116" stroke-width="1.5"/>
+        <g clip-path="url(#box)"><g transform="translate(596 56)">
+
+
+      <g fill="none" stroke="#107a38">
+        <circle cx="180" cy="85" r="58" stroke-dasharray="3 6"/>
+        <circle cx="180" cy="85" r="40"/>
+      </g>
+      <g class="spin" style="transform-origin:180px 85px;animation-duration:14s">
+        <circle cx="238" cy="85" r="5" fill="#0891b2"/>
+      </g>
+      <circle cx="180" cy="85" r="30" fill="#020f07" stroke="#12a749" stroke-width="1.6"/>
+      <g class="float"><g transform="translate(164 69) scale(0.667)" fill="none" stroke="#12a749" stroke-width="3.60" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 8 10v12c0 10 7 18 16 22 9-4 16-12 16-22V10L24 4Z"/><path d="m17 24 5 5 9-10"/></g></g>
+
+
+
+      <g transform="translate(276 16)">
+        <rect width="70" height="24" rx="12" fill="#020f07" stroke="#073116"/>
+        <text x="35" y="16" text-anchor="middle" font-size="11" fill="#a2dab7" font-family="'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">01 / 01</text>
+      </g></g></g>
+      </g>
+    </g>
+  </g>
+  <rect x=".75" y=".75" width="998.5" height="281.5" rx="9.25" fill="none" stroke="#073116" stroke-width="1.5"/>
+</svg>
