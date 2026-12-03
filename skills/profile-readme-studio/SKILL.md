@@ -38,8 +38,9 @@ profile-readme-studio/
 └─ kit/                        copied into the person's profile repo
    ├─ brand.json               the single source of truth (identity, palette, copy, sections)
    ├─ data/daily.json          items of the daily card
-   ├─ scripts/                 palette.py · build.py · sections.py · daily.py · telemetry.py · check.py
-   └─ .github/workflows/profile.yml   daily refresh
+   ├─ scripts/                 palette.py · build.py · theme.py · sections.py · svgkit.py · daily.py · telemetry.py · check.py
+   ├─ .github/workflows/profile.yml   daily refresh
+   └─ .gitignore               keeps preview.html and __pycache__ out of the repo
 ```
 
 ## Principles

@@ -11,7 +11,8 @@
   <a href="#four-people-four-profiles">Examples</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#how-it-works">How it works</a> ·
-  <a href="./skills/profile-readme-studio/references/svg-cookbook.md">SVG cookbook</a> ·
+  <a href="#github-setup">GitHub setup</a> ·
+  <a href="#faq">FAQ</a> ·
   <a href="#contributing">Contributing</a>
 </p>
 
@@ -111,23 +112,32 @@ Rebuild them with `python docs/build_demos.py`; each persona is a small JSON fil
 
 ## Quick start
 
-### Claude Code (plugin marketplace)
+### Before you start
+
+- A GitHub account.
+- An AI agent that loads skills: [Claude Code](https://docs.claude.com/en/docs/claude-code/overview), Claude.ai or any agent that reads skills from a folder.
+- Python 3.10 or newer and Git, to build and check the cards locally. Nothing to install from pip.
+- Optional: the [GitHub CLI](https://cli.github.com) (`gh`), which speeds up gathering your data and publishing.
+
+### 1 · Install the skill
+
+**Claude Code**, from the plugin marketplace:
 
 ```text
 /plugin marketplace add emillybudri/profile-readme-studio
 /plugin install profile-readme-studio@profile-readme-studio
 ```
 
-### Any agent that loads skills from a folder
+**Any agent that loads skills from a folder:**
 
 ```bash
 git clone https://github.com/emillybudri/profile-readme-studio
 cp -r profile-readme-studio/skills/profile-readme-studio ~/.claude/skills/
 ```
 
-For Claude.ai, zip the `skills/profile-readme-studio` folder and upload it as a custom skill.
+**Claude.ai:** zip the `skills/profile-readme-studio` folder and upload it as a custom skill.
 
-### Then just ask
+### 2 · Ask
 
 > Build my GitHub profile README. My username is `octocat`.
 
@@ -136,6 +146,27 @@ For Claude.ai, zip the `skills/profile-readme-studio` folder and upload it as a 
 > Here is a screenshot of a style I love. Make my README feel like this, with a daily card about Rust.
 
 > Add a "CSS property of the day" card to my profile and set up the token for profile views.
+
+### 3 · Answer one round of questions
+
+Every question comes with ready options and a recommendation made for you,
+so you can skip any of them:
+
+| Question | Example options |
+|---|---|
+| **Goal** | get hired · freelance clients · stars on your project · followers · show your journey |
+| **Tone of voice** | warm · technical and precise · playful · minimal (with a sample line written for you) |
+| **Look** | two or three art directions that fit you, or a reference of your own |
+| **Colors** | taken from your portfolio, a curated palette or your own hex |
+| **Cards** | the set recommended for your goal, plus the optional ones |
+| **Interactive pieces** | daily card (three ideas from your niche), activity panel, both or neither |
+| **Motion and language** | calm, lively or still · any language |
+
+### 4 · Approve the brief, check the preview and ship
+
+The skill sums everything up in a short brief, builds the cards, opens a light
+and dark preview, fixes what needs fixing and only pushes to your repository
+with your permission.
 
 ## How it works
 
@@ -164,9 +195,11 @@ For Claude.ai, zip the `skills/profile-readme-studio` folder and upload it as a 
 │  ├─ palette.py                one hex in → full light + dark palette, WCAG AA enforced
 │  ├─ build.py                  renders every card in both themes (+ README, + preview.html)
 │  ├─ sections.py · svgkit.py   generators and drawing helpers (blobs, waves, icons, pills…)
+│  ├─ theme.py                  theme engine: one master in, light and dark SVGs out
 │  ├─ daily.py · telemetry.py   the dynamic cards
 │  └─ check.py                  quality gate: XML, contrast tokens, motion safety, alt text
-└─ .github/workflows/profile.yml   refreshes the daily card and stats every morning
+├─ .github/workflows/profile.yml   refreshes the daily card and stats every morning
+└─ .gitignore                   keeps preview.html and the Python cache out of git
 ```
 
 ### Light and dark from one master
@@ -202,6 +235,19 @@ back-end, infra and security profiles
   <img src="./skills/profile-readme-studio/examples/rendered/assets/hero-terminal.svg" alt="Terminal hero example: name and role on a grid background, a terminal window typing whoami, the stack and a call to action" width="100%" />
 </picture>
 
+## GitHub setup
+
+The skill walks you through every step, but here is the short version:
+
+1. **Create the profile repository**: public, with the same name as your username (`octocat/octocat`).
+2. **Let the workflow write**: *Settings → Actions → General → Workflow permissions → Read and write permissions*.
+3. **Optional, personal token** (5 minutes): adds profile views and private contributions. It lives only in your repository's secrets.
+4. **Optional, private contributions**: on your profile, *Contribution settings → Private contributions*.
+5. **First run**: *Actions → Profile refresh → Run workflow*. After that it runs on its own every morning.
+
+The full guide, with a table that explains every error message, is in
+[github-setup.md](./skills/profile-readme-studio/references/github-setup.md).
+
 ## Design principles
 
 - **Made to measure.** The look and the set of cards come from your goal, personality and references, never from a template.
@@ -231,6 +277,13 @@ Then follow [GitHub setup](./skills/profile-readme-studio/references/github-setu
 
 Yes. GitHub renders SVGs through <code>&lt;img&gt;</code>, which runs CSS animations but not
 JavaScript. Every card also stops moving for visitors who prefer reduced motion.
+</details>
+
+<details>
+<summary><strong>Will my profile look like someone else's?</strong></summary>
+
+No. The skill picks the art direction, cards, copy and daily card from you, and
+has a rule never to reproduce anyone else's identity, including the examples here.
 </details>
 
 <details>

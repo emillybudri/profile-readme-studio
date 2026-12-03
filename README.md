@@ -111,6 +111,13 @@ Para gerar de novo: `python docs/build_demos.py`. Cada persona é um JSON pequen
 
 ## Como usar
 
+### Antes de começar
+
+- Uma conta no GitHub.
+- Um agente de IA que carrega skills: [Claude Code](https://docs.claude.com/en/docs/claude-code/overview), Claude.ai ou outro que leia skills de uma pasta.
+- Python 3.10 ou mais novo e Git, para gerar e conferir os cards no seu computador. Não precisa instalar nenhum pacote.
+- Opcional: a [GitHub CLI](https://cli.github.com) (`gh`), que deixa a coleta de dados e a publicação mais rápidas.
+
 ### 1 · Instale a skill
 
 **No Claude Code**, pelo marketplace de plugins:
@@ -188,9 +195,11 @@ sua permissão.
 │  ├─ palette.py                um hex entra → paleta clara e escura com contraste AA garantido
 │  ├─ build.py                  renderiza todos os cards nos dois temas (+ README, + preview.html)
 │  ├─ sections.py · svgkit.py   geradores e peças de desenho (manchas, ondas, ícones, pílulas…)
+│  ├─ theme.py                  motor de temas: um desenho entra, versões clara e escura saem
 │  ├─ daily.py · telemetry.py   os cards dinâmicos
 │  └─ check.py                  conferência: XML, cores, movimento seguro, texto alternativo
-└─ .github/workflows/profile.yml   atualiza o card diário e as estatísticas toda manhã
+├─ .github/workflows/profile.yml   atualiza o card diário e as estatísticas toda manhã
+└─ .gitignore                   ignora o preview.html e o cache do Python
 ```
 
 ### Claro e escuro a partir de um só desenho
@@ -218,6 +227,15 @@ comete) e receitas de cada forma. Aqui estão elas desenhadas:
   <img src="./skills/profile-readme-studio/examples/rendered/assets/gallery.svg" alt="Galeria de receitas: mancha orgânica, faixa de ondas, monograma com órbita, pílulas, janela, card de número, 24 ícones e as classes de animação" width="100%" />
 </picture>
 
+Um exemplo desenhado à mão: um hero de terminal que digita a apresentação,
+para perfis de back-end, infraestrutura e segurança
+([código](./skills/profile-readme-studio/examples/hero-terminal.svg)).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./skills/profile-readme-studio/examples/rendered/assets/hero-terminal-dark.svg" />
+  <img src="./skills/profile-readme-studio/examples/rendered/assets/hero-terminal.svg" alt="Exemplo de hero de terminal: nome e cargo sobre uma grade, uma janela de terminal digitando whoami, a stack e uma chamada para ação" width="100%" />
+</picture>
+
 ## Configurar o GitHub
 
 A skill guia cada passo, mas o resumo é este:
@@ -241,6 +259,8 @@ python scripts/palette.py "#0f766e" --write                 # sua cor
 python scripts/build.py --demo --readme --preview           # abra o preview.html
 python scripts/check.py
 ```
+
+Depois, siga o [guia de configuração do GitHub](./skills/profile-readme-studio/references/github-setup.md).
 
 ## Princípios
 
@@ -280,6 +300,7 @@ automação, no seu design.
 
 Não. Sem token você tem contribuições públicas, seguidores, estrelas e linguagens.
 O token pessoal (5 minutos, com guia) adiciona visitas ao perfil e contribuições privadas.
+Ele fica só nos <em>secrets</em> do seu repositório.
 </details>
 
 <details>
