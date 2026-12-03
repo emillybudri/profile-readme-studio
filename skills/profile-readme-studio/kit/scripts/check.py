@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Profile README Studio · (c) 2026 Emilly Budri · MIT · https://github.com/emillybudri/profile-readme-studio
 """Quality gate for the profile. Run before every commit:
 
     python scripts/check.py

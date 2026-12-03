@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Profile README Studio · (c) 2026 Emilly Budri · MIT · https://github.com/emillybudri/profile-readme-studio
 """Derive a complete light + dark palette from one to three brand colors.
 
 Usage:

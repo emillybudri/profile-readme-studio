@@ -1,6 +1,10 @@
 ---
 name: profile-readme-studio
 description: Design and build a striking, animated GitHub profile README made of custom SVG cards (hero, about, stack, principles, a daily rotating card, a live activity panel, footer) that follow GitHub's light and dark themes. Use when someone wants to create, redesign or personalize their GitHub profile README, make it reflect their personality or brand, match their portfolio or a reference image, add a "something of the day" card, show commits/contribution stats, or set up the GitHub Action, tokens and settings that keep it updated.
+license: MIT
+metadata:
+  author: Emilly Budri
+  source: https://github.com/emillybudri/profile-readme-studio
 ---
 
 # Profile README Studio

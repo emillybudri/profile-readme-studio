@@ -1,3 +1,4 @@
+# Profile README Studio · (c) 2026 Emilly Budri · MIT · https://github.com/emillybudri/profile-readme-studio
 """Shared drawing helpers for every generator.
 
 Everything here returns SVG markup strings that use {{c:role}} color tokens,

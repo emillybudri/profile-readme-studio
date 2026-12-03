@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Profile README Studio · (c) 2026 Emilly Budri · MIT · https://github.com/emillybudri/profile-readme-studio
 """Build every card of the profile, in light and dark.
 
     python scripts/build.py              all cards (telemetry calls the GitHub API)

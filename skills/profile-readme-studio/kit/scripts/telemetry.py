@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Profile README Studio · (c) 2026 Emilly Budri · MIT · https://github.com/emillybudri/profile-readme-studio
 """The activity panel: three stat cards, the contribution calendar and the
 language mix, drawn from the GitHub API with the standard library only.
 

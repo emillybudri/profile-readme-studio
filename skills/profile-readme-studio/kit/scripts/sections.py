@@ -1,3 +1,4 @@
+# Profile README Studio · (c) 2026 Emilly Budri · MIT · https://github.com/emillybudri/profile-readme-studio
 """Generators for the static sections: hero, divider, about, stack, pillars, footer.
 
 Each function reads brand.json and returns a master SVG (color tokens only).

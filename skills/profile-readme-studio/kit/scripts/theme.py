@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Profile README Studio · (c) 2026 Emilly Budri · MIT · https://github.com/emillybudri/profile-readme-studio
 """The theme engine: one master SVG in, a light and a dark SVG out.
 
 Masters (hand-drawn files in assets/src/ and everything the generators
@@ -22,6 +23,7 @@ from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOKEN = re.compile(r"\{\{([ct]):([a-zA-Z0-9_.\-]+)\}\}")
+CREDIT = "<!-- made with Profile README Studio by Emilly Budri · github.com/emillybudri/profile-readme-studio -->"
 
 FONT_STACKS = {
     "display": "'Segoe UI Variable Display', 'Segoe UI', 'SF Pro Display', -apple-system, 'Helvetica Neue', Arial, sans-serif",
@@ -82,6 +84,8 @@ def render(name, master, brand=None, root=ROOT):
     os.makedirs(out, exist_ok=True)
     for suffix, mode in ((".svg", "light"), ("-dark.svg", "dark")):
         svg = resolve(master, brand, mode)
+        if CREDIT not in svg:
+            svg = re.sub(r"(<svg\b[^>]*>)", lambda m: m.group(1) + "\n" + CREDIT, svg, count=1)
         svg = "\n".join(line.rstrip() for line in svg.strip().splitlines()) + "\n"
         with open(os.path.join(out, name + suffix), "w", encoding="utf-8", newline="\n") as f:
             f.write(svg)

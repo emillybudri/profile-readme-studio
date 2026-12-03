@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Profile README Studio · (c) 2026 Emilly Budri · MIT · https://github.com/emillybudri/profile-readme-studio
 """The daily card: one item per day from data/daily.json.
 
 The pick is a fixed rotation by date (date.toordinal() % len(items)):
