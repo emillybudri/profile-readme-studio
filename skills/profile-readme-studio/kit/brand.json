@@ -1,0 +1,210 @@
+{
+  "identity": {
+    "name": "Ava Moreno",
+    "monogram": "AM",
+    "github": "ava-moreno",
+    "role": "Product Engineer · Design Systems",
+    "tagline": "I turn messy product ideas into calm, fast interfaces people actually enjoy using.",
+    "location": "Lisbon, PT",
+    "website": "avamoreno.dev",
+    "website_url": "https://avamoreno.dev",
+    "linkedin": "in/avamoreno",
+    "linkedin_url": "https://www.linkedin.com/in/avamoreno",
+    "email": "hello@avamoreno.dev"
+  },
+  "tone": "warm, confident, a little playful",
+  "language": "en",
+  "fonts": {},
+  "hero": {
+    "ticker": [
+      "Design Systems",
+      "React",
+      "TypeScript",
+      "Accessibility",
+      "Motion",
+      "Figma",
+      "Next.js",
+      "Performance"
+    ]
+  },
+  "about": {
+    "kicker": "What I do",
+    "headline": "Interfaces that feel obvious, built on systems that scale.",
+    "highlight": "feel obvious",
+    "body": "Eight years between design and code. I prototype in Figma, ship in React, and measure everything that matters to the people on the other side of the screen.",
+    "chips": [
+      "Design",
+      "Engineering",
+      "Product"
+    ]
+  },
+  "stack": [
+    {
+      "group": "Design",
+      "icon": "palette",
+      "items": [
+        "Figma",
+        "Design Tokens",
+        "Prototyping",
+        "User Research"
+      ]
+    },
+    {
+      "group": "Front-end",
+      "icon": "code",
+      "items": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Storybook"
+      ]
+    },
+    {
+      "group": "Platform",
+      "icon": "cloud",
+      "items": [
+        "Node.js",
+        "PostgreSQL",
+        "Vercel",
+        "GitHub Actions"
+      ]
+    }
+  ],
+  "pillars": [
+    {
+      "title": "Clarity first",
+      "icon": "compass",
+      "text": "Every screen answers one question. If it needs a tooltip to make sense, it needs another pass."
+    },
+    {
+      "title": "Fast by default",
+      "icon": "bolt",
+      "text": "Performance is a feature people feel. I budget kilobytes and milliseconds like money."
+    },
+    {
+      "title": "Built to last",
+      "icon": "layers",
+      "text": "Components with clear contracts, documented tokens and tests, so the next person moves faster."
+    }
+  ],
+  "daily": {
+    "file": "data/daily.json",
+    "utc_offset_hours": 0,
+    "date_format": "%b %d, %Y"
+  },
+  "telemetry": {
+    "stats": [
+      "views",
+      "commits",
+      "followers"
+    ],
+    "utc_offset_hours": 0,
+    "ignore_languages": [
+      "HTML",
+      "Jupyter Notebook"
+    ],
+    "labels": {}
+  },
+  "footer": {
+    "kicker": "Your next project",
+    "headline": "Let's build something people remember.",
+    "sub": "Open to product roles, design-system work and the occasional wild idea.",
+    "links": [
+      "avamoreno.dev",
+      "in/avamoreno",
+      "hello@avamoreno.dev"
+    ]
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "link": "https://avamoreno.dev"
+    },
+    "divider",
+    "about",
+    "divider",
+    {
+      "id": "stack",
+      "heading": "My stack"
+    },
+    "divider",
+    {
+      "id": "pillars",
+      "heading": "How I work"
+    },
+    "divider",
+    {
+      "id": "daily",
+      "heading": "Design principle of the day"
+    },
+    "divider",
+    {
+      "id": "telemetry",
+      "heading": "Activity"
+    },
+    {
+      "id": "footer",
+      "link": "https://avamoreno.dev"
+    }
+  ],
+  "palette": {
+    "light": {
+      "bg": "#f9f9fe",
+      "bg2": "#edecfc",
+      "surface": "#fdfdff",
+      "inset": "#f4f4fd",
+      "line": "#dcdafa",
+      "ink": "#080717",
+      "ink2": "#58575f",
+      "ink3": "#6c6b72",
+      "accent": "#4f46e5",
+      "accent_strong": "#3b34ac",
+      "accent_soft": "#9e99f1",
+      "accent_wash": "#e6e5fb",
+      "secondary": "#cf1b42",
+      "tertiary": "#06748e",
+      "live": "#16a34a",
+      "heat0": "#efeefd",
+      "heat1": "#cbc8f7",
+      "heat2": "#a29df1",
+      "heat3": "#7872eb",
+      "heat4": "#4f46e5",
+      "night": "#080717",
+      "night2": "#1e1b57",
+      "on_night": "#f6f6fe",
+      "on_night2": "#b0acf3",
+      "glow": "#8d87ee",
+      "deep": "#3731a0"
+    },
+    "dark": {
+      "bg": "#05040e",
+      "bg2": "#09081b",
+      "surface": "#070615",
+      "inset": "#0d0b25",
+      "line": "#181545",
+      "ink": "#f8f8fe",
+      "ink2": "#d3d1f8",
+      "ink3": "#b9b5f5",
+      "accent": "#6f68ed",
+      "accent_strong": "#b0acf3",
+      "accent_soft": "#3b34ac",
+      "accent_wash": "#110f32",
+      "secondary": "#e32b53",
+      "tertiary": "#0891b2",
+      "live": "#4ade80",
+      "heat0": "#0d0b25",
+      "heat1": "#2a2761",
+      "heat2": "#433e93",
+      "heat3": "#5b55c5",
+      "heat4": "#6f68ed",
+      "night": "#080717",
+      "night2": "#1e1b57",
+      "on_night": "#f6f6fe",
+      "on_night2": "#b0acf3",
+      "glow": "#8d87ee",
+      "deep": "#3731a0"
+    }
+  }
+}

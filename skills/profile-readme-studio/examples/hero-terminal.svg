@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-label="{{t:identity.name}} — {{t:identity.role}}. A terminal types an introduction line by line.">
+  <title>{{t:identity.name}} — {{t:identity.role}}</title>
+  <!--
+    Hand-drawn hero for back-end, infra and security profiles.
+    Copy to assets/src/hero.svg in the profile repo: it replaces the generated hero.
+    Colors are tokens only; edit the text lines freely (keep each under ~46 characters).
+
+    How the typing works: each line is a <text> clipped by a rect whose width
+    animates from 0 to full with steps(), so characters appear one at a time.
+    Lines start one after another (animation-delay), the cursor blinks at the end.
+  -->
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="{{c:surface}}"/><stop offset=".55" stop-color="{{c:bg}}"/><stop offset="1" stop-color="{{c:bg2}}"/>
+    </linearGradient>
+    <linearGradient id="term" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="{{c:night}}"/><stop offset="1" stop-color="{{c:night2}}"/>
+    </linearGradient>
+    <radialGradient id="halo"><stop stop-color="{{c:glow}}" stop-opacity=".35"/><stop offset="1" stop-color="{{c:glow}}" stop-opacity="0"/></radialGradient>
+    <clipPath id="frame"><rect width="1000" height="340" rx="20"/></clipPath>
+    <clipPath id="l1"><rect class="type t1" x="560" y="96" width="380" height="24"/></clipPath>
+    <clipPath id="l2"><rect class="type t2" x="560" y="126" width="380" height="24"/></clipPath>
+    <clipPath id="l3"><rect class="type t3" x="560" y="156" width="380" height="24"/></clipPath>
+    <clipPath id="l4"><rect class="type t4" x="560" y="186" width="380" height="24"/></clipPath>
+    <clipPath id="l5"><rect class="type t5" x="560" y="226" width="380" height="24"/></clipPath>
+    <style>
+      .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+      .d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}.d4{animation-delay:.38s}
+      @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+      .type{transform-box:fill-box;transform-origin:left;animation:type 1.4s steps(38) both}
+      .t1{animation-delay:.6s}.t2{animation-delay:2.1s}.t3{animation-delay:3.6s}.t4{animation-delay:5.1s}.t5{animation-delay:6.8s}
+      @keyframes type{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+      .caret{animation:caret 1s steps(1) infinite}
+      @keyframes caret{50%{opacity:0}}
+      .drift{animation:drift 14s ease-in-out infinite}
+      @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-12px)}}
+      .float{animation:float 8s ease-in-out infinite}
+      @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+      .live{animation:live 2.4s ease-in-out infinite}
+      @keyframes live{0%,100%{opacity:1}50%{opacity:.25}}
+      @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1000" height="340" fill="url(#paper)"/>
+    <!-- background grid: thin lines every 40px, faded -->
+    <g stroke="{{c:line}}" stroke-width="1" opacity=".6">
+      <path d="M0 40H1000M0 80H1000M0 120H1000M0 160H1000M0 200H1000M0 240H1000M0 280H1000M0 320H1000"/>
+      <path d="M40 0V340M80 0V340M120 0V340M160 0V340M200 0V340M240 0V340M280 0V340M320 0V340M360 0V340M400 0V340M440 0V340M480 0V340"/>
+    </g>
+    <rect width="520" height="340" fill="url(#paper)" opacity=".55"/>
+    <ellipse class="drift" cx="760" cy="170" rx="300" ry="190" fill="url(#halo)"/>
+
+    <!-- left: identity -->
+    <g font-family="{{t:_font.body}}">
+      <g class="rise d1">
+        <circle class="live" cx="45" cy="88" r="4.5" fill="{{c:live}}"/>
+        <text x="58" y="92.5" font-size="12" font-weight="600" letter-spacing="3" fill="{{c:accent}}">ONLINE · {{t:identity.location}}</text>
+      </g>
+      <text class="rise d2" x="37" y="152" font-size="52" font-weight="700" letter-spacing="-1" fill="{{c:ink}}" font-family="{{t:_font.display}}">{{t:identity.name}}</text>
+      <rect class="rise d3" x="40" y="170" width="86" height="5" rx="2.5" fill="{{c:accent}}"/>
+      <text class="rise d3" x="40" y="210" font-size="17" fill="{{c:ink2}}">{{t:identity.role}}</text>
+      <text class="rise d4" x="40" y="262" font-size="12" fill="{{c:ink3}}" font-family="{{t:_font.mono}}">$ ssh {{t:identity.github}}@github.com</text>
+    </g>
+
+    <!-- right: the terminal -->
+    <g class="float">
+      <rect x="530" y="40" width="430" height="260" rx="16" fill="url(#term)" stroke="{{c:glow}}" stroke-opacity=".35"/>
+      <path d="M530 74H960" stroke="{{c:glow}}" stroke-opacity=".2"/>
+      <circle cx="552" cy="57" r="5" fill="{{c:tertiary}}"/>
+      <circle cx="569" cy="57" r="5" fill="{{c:secondary}}"/>
+      <circle cx="586" cy="57" r="5" fill="{{c:accent_soft}}"/>
+      <text x="745" y="61" text-anchor="middle" font-size="11" fill="{{c:on_night2}}" font-family="{{t:_font.mono}}">~/{{t:identity.github}} — zsh</text>
+
+      <g font-family="{{t:_font.mono}}" font-size="14">
+        <g clip-path="url(#l1)"><text x="560" y="113" fill="{{c:glow}}">$ <tspan fill="{{c:on_night}}">whoami</tspan></text></g>
+        <g clip-path="url(#l2)"><text x="560" y="143" fill="{{c:on_night2}}">→ builds APIs that stay up at 3 a.m.</text></g>
+        <g clip-path="url(#l3)"><text x="560" y="173" fill="{{c:glow}}">$ <tspan fill="{{c:on_night}}">cat stack.txt</tspan></text></g>
+        <g clip-path="url(#l4)"><text x="560" y="203" fill="{{c:on_night2}}">→ Go · Postgres · Kafka · Kubernetes</text></g>
+        <g clip-path="url(#l5)"><text x="560" y="243" fill="{{c:glow}}">$ <tspan fill="{{c:on_night}}">echo "let's talk"</tspan></text></g>
+        <rect class="caret" x="720" y="230" width="9" height="17" fill="{{c:glow}}"/>
+      </g>
+    </g>
+  </g>
+  <rect x="1" y="1" width="998" height="338" rx="19" fill="none" stroke="{{c:accent}}" stroke-opacity=".18" stroke-width="2"/>
+</svg>

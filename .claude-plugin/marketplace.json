@@ -1,0 +1,20 @@
+{
+  "name": "profile-readme-studio",
+  "owner": {
+    "name": "Emilly Budri",
+    "url": "https://github.com/emillybudri"
+  },
+  "metadata": {
+    "description": "Design and build animated, theme-aware GitHub profile READMEs that reflect who you are.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "profile-readme-studio",
+      "description": "Interview, brand, draw and ship a custom SVG GitHub profile README with a daily card and live activity panel.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/profile-readme-studio"]
+    }
+  ]
+}

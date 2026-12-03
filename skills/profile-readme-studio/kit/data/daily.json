@@ -1,0 +1,20 @@
+{
+  "label": "Design principle of the day",
+  "footnote": "Updated automatically every morning · a new one each day",
+  "items": [
+    {"title": "Fitts's Law", "icon": "cursor", "source": "Paul Fitts, 1954",
+     "text": "The time to reach a target depends on its distance and size. Make the important buttons big and close to where the hand already is."},
+    {"title": "Hick's Law", "icon": "compass", "source": "Hick & Hyman, 1952",
+     "text": "Decision time grows with the number of choices. Fewer options, grouped well, beat a menu that shows everything at once."},
+    {"title": "Jakob's Law", "icon": "globe", "source": "Jakob Nielsen",
+     "text": "People spend most of their time on other sites. They expect yours to work the same way, so save novelty for where it earns its keep."},
+    {"title": "Doherty Threshold", "icon": "bolt", "source": "Doherty & Thadani, 1982",
+     "text": "Productivity soars when a system responds in under 400 ms. If it cannot be that fast, it must at least look like it is working."},
+    {"title": "Law of Proximity", "icon": "layers", "source": "Gestalt psychology",
+     "text": "Things that sit close together are read as a group. Spacing is the cheapest way to explain structure without a single line of text."},
+    {"title": "Tesler's Law", "icon": "shield", "source": "Larry Tesler",
+     "text": "Every system has complexity that cannot be removed, only moved. Take it on in the product so the person does not have to."},
+    {"title": "Peak-End Rule", "icon": "heart", "source": "Daniel Kahneman",
+     "text": "People judge an experience by its most intense moment and its end. Design the success screen as carefully as the first one."}
+  ]
+}
