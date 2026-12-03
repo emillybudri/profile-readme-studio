@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="./LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-0f766e" /></a>
-  <img alt="Python 3.9+, só biblioteca padrão" src="https://img.shields.io/badge/python-3.9%2B%20·%20s%C3%B3%20stdlib-c2410c" />
+  <img alt="Python 3.10+, só biblioteca padrão" src="https://img.shields.io/badge/python-3.10%2B%20·%20s%C3%B3%20stdlib-c2410c" />
   <img alt="Funciona com o Claude Code e outros agentes que carregam skills" src="https://img.shields.io/badge/skill-Claude%20Code-7c3aed" />
 </p>
 
