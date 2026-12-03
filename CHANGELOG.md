@@ -6,25 +6,26 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Added
-- Author notice in each kit script, a credit comment in every generated SVG and
-  `license` / `metadata` fields in `SKILL.md`.
-- Requirements, interview, GitHub setup and FAQ sections in the English README,
-  matching the Portuguese one.
-- `CHANGELOG.md` and a pull request template.
-
-### Changed
-- `CONTRIBUTING.md`: repository layout, full paths, demo regeneration with
-  `docs/build_demos.py` and the commit message convention.
-
 ## [1.0.0] - 2026-12-03
 
-### Added
-- Profile README Studio agent skill: interview, creative brief, build and ship workflow.
-- Kit with palette, theme engine, card generators, daily card, live activity panel,
-  quality gate and the daily GitHub Actions refresh.
-- Four built-in art directions (`soft`, `editorial`, `terminal`, `poster`) and
-  references for interviews, art directions, SVG recipes, daily cards and GitHub setup.
-- Demo personas, recipe gallery, Claude Code plugin marketplace entry and CI on
-  Python 3.10 and 3.13.
+First public release.
 
+### Added
+- Profile README Studio agent skill: gather, interview, creative brief, build and ship workflow.
+- Kit copied into each profile repository: palette generator with WCAG AA contrast,
+  light/dark theme engine, card generators, daily card, live activity panel from the
+  GitHub API, quality gate and a daily GitHub Actions refresh.
+- Four built-in art directions (`soft`, `editorial`, `terminal`, `poster`) and
+  references for the interview, art directions, reading a reference, SVG recipes,
+  daily cards and GitHub setup.
+- Four demo personas, a recipe gallery and a hand-drawn terminal hero example.
+- Claude Code plugin marketplace entry.
+- Documentation in English (default) and Portuguese, contributing guide,
+  issue and pull request templates.
+- CI that builds the kit from a clean copy on Python 3.10 and 3.13, on
+  `actions/checkout@v7` and `actions/setup-python@v7` (Node.js 24).
+- Author notice in each kit script, a credit comment in every generated SVG and
+  `license` / `metadata` fields in `SKILL.md`.
+
+[Unreleased]: https://github.com/emillybudri/profile-readme-studio/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/emillybudri/profile-readme-studio/releases/tag/v1.0.0
